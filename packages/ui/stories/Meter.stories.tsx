@@ -7,7 +7,7 @@ const meta = {
   args: { value: 12.4, max: 40, label: "Budget used this month" },
   decorators: [
     (Story) => (
-      <div style={{ width: 360 }}>
+      <div style={{ width: 360, maxWidth: "100%" }}>
         <Story />
       </div>
     ),
@@ -34,5 +34,9 @@ export const Segments: Story = {
       { key: "lodi", value: 6, deep: "#b45309", light: "#f0b36a" },
     ],
   },
+};
+export const OwnColour: Story = {
+  name: "In one agent's colours",
+  args: { value: 67, max: 100, fill: { deep: "#3b4cc0", light: "#8c9cf0" } },
 };
 export const Small: Story = { name: "Small, in a row of plan meters", args: { value: 2.74, max: 100, size: "sm" } };

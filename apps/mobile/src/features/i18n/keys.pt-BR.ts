@@ -1150,7 +1150,7 @@ export const featureKeysPtBR = {
       invites: "convidar, convite, link",
       roles: "permissões, cargos",
       usage: "custos, gastos, plano, tokens, orçamento, gráficos de uso de IA, consumo, modelos",
-      connectors: "integrações, MCP, serviços",
+      connectors: "integrações, MCP, serviços, conectores, loja de apps",
       skills: "habilidades",
       vault: "senhas, chaves, logins, segredos, acessos, vault, password, key",
       access: "permissões, acesso dos agentes",
@@ -1217,7 +1217,7 @@ export const featureKeysPtBR = {
     issues: "Tarefas",
     issuesWithMe_one: "{{count}} com você",
     issuesWithMe_other: "{{count}} com você",
-    connectors: "Conectores e MCPs",
+    connectors: "Aplicativos",
     preferences: "Preferências",
     yourAgents: "Seus agentes",
     newAgent: "Novo",
@@ -2257,19 +2257,18 @@ export const featureKeysPtBR = {
     },
   },
   connectors: {
-    title: "Conectores",
+    title: "Aplicativos",
     nonePicked: "Nenhum escolhido ainda",
     search: "Buscar ou colar um endereço",
     connected: "Conectados",
     seeAll: "Ver todos",
-    noResults: "Nenhum serviço com esse nome. Tente pelo endereço.",
+    noResults: "Nenhum app com esse nome. Tente pelo endereço.",
     soon: "Em breve",
-    adminsOnly: "Só um admin da {{org}} conecta serviços. Peça para um deles.",
+    adminsOnly: "Só um admin da {{org}} conecta apps. Peça para um deles.",
     adminsOnlyPersonal: "Só quem cuida deste workspace conecta apps. Peça para essa pessoa.",
     asks: "{{text}} · pede sua aprovação",
     connect: "Conectar",
     keyLabel: "Chave do {{name}}",
-    keyHelp: "Fica guardada cifrada. Nem você nem os agentes a veem de novo.",
     keyShort: "A chave parece curta demais.",
     paste: "Colar",
     addressLabel: "Endereço",
@@ -2279,7 +2278,7 @@ export const featureKeysPtBR = {
     failed: "Não deu para conectar. Tente de novo.",
     refused: "O {{name}} não autorizou. Nada foi conectado.",
     connectedTitle: "{{name}} conectado",
-    connectedDone: "Serviço conectado.",
+    connectedDone: "App conectado.",
     levelFailed: "Não deu para mudar o acesso de {{name}}. Tente de novo.",
     everyoneFailed: "Não deu para mudar o acesso de todos. Tente de novo.",
     disconnectFailed: "Não deu para desconectar o {{name}}. Tente de novo.",
@@ -2326,7 +2325,7 @@ export const featureKeysPtBR = {
       host: "Conecta em",
       more: "Mais em {{category}}",
     },
-    fromAgent: "Conectar um serviço",
+    fromAgent: "Conectar um app",
     /** O GitHub com o app agentes.chat (ADR 0156): o app primeiro, uma conta como o outro jeito. */
     githubApp: {
       /** O dono do servidor cria o app na web (o fluxo de manifesto do GitHub precisa da sessão do navegador). */
@@ -2362,7 +2361,6 @@ export const featureKeysPtBR = {
     ask: {
       called: "{{name}} chamou você para a {{org}}.",
       calledNoName: "Este é o convite da {{org}}.",
-      approves: "Alguém da {{org}} aprova sua entrada.",
       youTitle: "Só falta você.",
       emailConfirmed: "E-mail confirmado",
       haveAccount: "Já tenho conta",
@@ -2486,9 +2484,6 @@ export const featureKeysPtBR = {
     /** Under an agent's own sign-in's title: for whom, and where the account stays. */
     forAgent: "Para o {{name}}. A conta fica no {{computer}}.",
     forAgent_female: "Para a {{name}}. A conta fica no {{computer}}.",
-    /** Under an agent's API key's title. */
-    forAgentKey: "O {{name}} vai pensar com ela. Você paga pelo uso, direto ao provedor.",
-    forAgentKey_female: "A {{name}} vai pensar com ela. Você paga pelo uso, direto ao provedor.",
     /** The key screen's one button: saves the key and puts the agent on it. */
     useOn: "Usar no {{name}}",
     useOn_female: "Usar na {{name}}",
@@ -2513,7 +2508,7 @@ export const featureKeysPtBR = {
       members: "Membros",
       roles: "Cargos",
       access: "Acesso dos agentes",
-      connectors: "Conectores",
+      connectors: "Aplicativos",
     },
     mediaAgents: "Agentes que enviam",
     ofOnline: "{{online}} de {{count}} online",
@@ -2816,7 +2811,6 @@ export const featureKeysPtBR = {
         "Os dados deste contato não podem ser lidos aqui. Quem gerencia o contato pode digitá-los de novo e salvar.",
       externalText: "Vem do {{name}}. Mude nome, endereço, usuário ou senha lá.",
       noValue: "Ainda não há valor salvo.",
-      sealedHelp: "Por segurança, o que foi salvo aqui não aparece mais.",
       changePassword: "Trocar senha",
       changeValue: "Trocar valor",
       changeHelp: "Os agentes passam a usar o novo depois que você salvar.",
@@ -2940,7 +2934,6 @@ export const featureKeysPtBR = {
     },
     uses: {
       title: "Usos recentes",
-      none: "Ainda não foi usado.",
     },
     card: {
       save: "Salvar no Cofre",
@@ -3171,10 +3164,10 @@ export const featureKeysPtBR = {
     },
     access: {
       title: "Escolha o que cada agente pode usar",
-      text: "Conecte um serviço e defina aqui o acesso de cada agente.",
+      text: "Conecte um app e defina aqui o acesso de cada agente.",
       viewerTitle: "O acesso de cada agente aparece aqui",
-      viewerText: "Quem gerencia os conectores liga o primeiro serviço.",
-      action: "Conectar um serviço",
+      viewerText: "Quem gerencia os aplicativos conecta o primeiro app.",
+      action: "Conectar um app",
     },
     board: {
       title: "Veja o que importa num painel só",
@@ -3190,9 +3183,9 @@ export const featureKeysPtBR = {
     },
     connectors: {
       title: "Dê ferramentas aos agentes",
-      text: "Conecte um serviço e eles passam a ler e agir nele.",
+      text: "Conecte um app e eles passam a ler e agir nele.",
       viewerTitle: "As ferramentas dos agentes aparecem aqui",
-      viewerText: "Quem gerencia os conectores liga os serviços abaixo.",
+      viewerText: "Quem gerencia os aplicativos conecta os apps, e eles aparecem aqui.",
     },
     audit: {
       title: "Nada para revisar",
@@ -3565,9 +3558,7 @@ export const featureKeysPtBR = {
     you: "Você",
     speaking: "{{name}} está falando",
     chip: {
-      listening: "Ouvindo",
       thinking: "Pensando",
-      speaking: "Falando",
       ringing: "Chamando",
       joining: "{{name}} entra em um instante",
     },

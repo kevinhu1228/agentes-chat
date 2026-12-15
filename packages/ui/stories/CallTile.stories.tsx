@@ -1,15 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { ReactNode } from "react";
 import { gradientOf } from "../src/agent/engine.js";
 import { Avatar } from "../src/components/Avatar";
 import { CallTile } from "../src/components/CallTile";
 
-/** The tile takes its size from the call's grid: a 16:9 cell as wide as the stage gives it. */
-const cell = (width: number) => (Story: () => ReactNode) => (
-  <div style={{ width, aspectRatio: "16 / 9", display: "grid" }}>
-    <Story />
-  </div>
-);
 const sky = (color: string) => {
   const [top, bottom] = gradientOf(color);
   return <div style={{ background: `linear-gradient(${top}, ${bottom})` }} />;
@@ -21,18 +14,30 @@ const meta = {
   title: "Kit/Calls/CallTile",
   component: CallTile,
   parameters: { layout: "centered" },
-  decorators: [cell(360)],
+  // The tile takes its size from the call's grid: a 16:9 cell as wide as the stage gives it (`parameters.cell`, 360 by
+  // default). A story that draws its own grid sets `cell: false`: Storybook stacks a story's decorators in the meta's.
+  decorators: [
+    (Story, { parameters }) =>
+      parameters.cell === false ? (
+        <Story />
+      ) : (
+        <div
+          style={{ width: `min(${parameters.cell ?? 360}px, 100vw - 32px)`, aspectRatio: "16 / 9", display: "grid" }}
+        >
+          <Story />
+        </div>
+      ),
+  ],
   args: { name: "Ada", face: ada, backdrop: sky("sky"), color: "sky" },
 } satisfies Meta<typeof CallTile>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Listening: Story = { args: { state: "listening", chip: "Listening" } };
+export const Listening: Story = { args: { state: "listening" } };
 export const Speaking: Story = {
   args: {
     state: "speaking",
-    chip: "Speaking",
     speaking: true,
     face: (
       <Avatar
@@ -59,7 +64,6 @@ export const VoiceTimeUsedUp: Story = {
   name: "Voice time used up",
   args: {
     state: "listening",
-    chip: "Listening",
     muted:
       "Voice time for this month is used up. Ada still listens, takes notes and answers in the chat. Voice comes back on January 1.",
   },
@@ -91,7 +95,7 @@ export const Camera: Story = {
 };
 export const LongNames: Story = {
   name: "Long names, narrow tile",
-  decorators: [cell(200)],
+  parameters: { cell: 200 },
   args: {
     name: "Maximiliana Wolfeschlegelsteinhausenberger",
     state: "joining",
@@ -101,9 +105,18 @@ export const LongNames: Story = {
 };
 export const Stage: Story = {
   name: "A stage of six",
-  decorators: [],
+  parameters: { cell: false, layout: "padded" },
+  // Three across, two on a phone.
   render: () => (
-    <div style={{ width: 960, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+    <div
+      style={{
+        width: 960,
+        maxWidth: "100%",
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(max(150px, (100% - 24px) / 3), 1fr))",
+        gap: 12,
+      }}
+    >
       {[
         { name: "Walter (you)", face: <Avatar name="Walter Demo" size="fill" /> },
         {
@@ -112,7 +125,6 @@ export const Stage: Story = {
           backdrop: sky("sky"),
           color: "sky",
           state: "speaking",
-          chip: "Speaking",
           speaking: true,
         },
         { name: "Maya", face: <Avatar name="Maya Demo" size="fill" />, muted: "Muted" },
@@ -122,7 +134,6 @@ export const Stage: Story = {
           backdrop: sky("violet"),
           color: "violet",
           state: "listening",
-          chip: "Listening",
         },
         {
           name: "Lodi",
