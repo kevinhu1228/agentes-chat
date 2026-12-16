@@ -2878,7 +2878,9 @@
       "quiet": "Seitdem hat hier kein Agent geschrieben.",
       "approvals_one": "{{count}} Freigabe wartet auf dich.",
       "approvals_other": "{{count}} Freigaben warten auf dich.",
-      "dismiss": "Zusammenfassung schließen"
+      "dismiss": "Zusammenfassung schließen",
+      "read": "Lesen",
+      "see": "Ansehen"
     },
     "boot": "Dein Workspace wird geöffnet",
     "busy": {
@@ -3608,17 +3610,6 @@
     "dayTitle": "Tageszusammenfassung",
     "suggestions_one": "{{count}} Vorschlag",
     "suggestions_other": "{{count}} Vorschläge",
-    "stat": {
-      "done": "Durchläufe beendet",
-      "stuck": "hängen geblieben",
-      "waiting": "warten auf dich",
-      "budget": "von {{budget}} diesen Monat"
-    },
-    "worked": "Hat geklappt",
-    "workedRuns_one": "{{name}} hat {{count}} Auftrag in #{{channel}} erledigt",
-    "workedRuns_other": "{{name}} hat {{count}} Aufträge in #{{channel}} erledigt",
-    "workedTasks_one": "{{name}} hat {{count}} Aufgabe geschlossen",
-    "workedTasks_other": "{{name}} hat {{count}} Aufgaben geschlossen",
     "improve": "Zu verbessern",
     "needsYou": "Braucht dich",
     "approvals": {
@@ -4199,7 +4190,6 @@
   },
   "approvalsLevel": {
     "title": "Freigaben",
-    "lead": "Wann {{name}} vor dem Handeln eine Person fragt.",
     "always": {
       "title": "Immer fragen",
       "text": "Fragt vor jeder Änderung, hier, auf seinem Computer oder in einer App.",
@@ -4225,7 +4215,6 @@
     "everyAgent": "Für alle Agenten im Workspace",
     "follows": "{{level}} · vom Workspace",
     "edit": "Ändern",
-    "workspaceLead": "Wann die Agenten vor dem Handeln eine Person fragen.",
     "workspaceHelp": "Jeder Agent folgt dieser Wahl, bis jemand seine eigene auf der Seite des Agenten ändert.",
     "ownAgents_one": "{{count}} Agent hat eine eigene Wahl und ändert sich nicht.",
     "ownAgents_other": "{{count}} Agenten haben eine eigene Wahl und ändern sich nicht."
@@ -4481,7 +4470,6 @@
   "teamChecks": {
     "group": "Was der Agent nicht wiederholt hat",
     "teammate": "Nicht wiederholt: <b>{{who}}</b> hat das {{when}} schon mit {{target}} gemacht",
-    "self": "Nicht wiederholt: Ich habe das {{when}} schon mit {{target}} gemacht",
     "someone": "Nicht wiederholt: Jemand im Team hat das {{when}} schon mit {{target}} gemacht",
     "someonePersonal": "Nicht wiederholt: Das wurde {{when}} schon mit {{target}} gemacht",
     "inChannel": "in #{{channel}}",
@@ -4895,6 +4883,9 @@
     "working": "Arbeitet",
     "waiting": "Wartet auf dich",
     "idle": "Inaktiv",
+    "inCall": "Im Anruf",
+    "inCallAt": "Im Anruf in #{{channel}}",
+    "inThisCall": "Im Anruf",
     "lower": {
       "online": "online",
       "away": "abwesend",
@@ -5638,7 +5629,8 @@
       "agent": "Schlägt einen neuen Agenten vor",
       "team": "Schlägt ein Team vor",
       "firstTask": "Erste Aufgabe",
-      "code": "Schlägt eine Code-Sitzung vor"
+      "code": "Schlägt eine Code-Sitzung vor",
+      "event": "Schlägt einen Termin vor"
     },
     "kindDone": {
       "approval": "Hat um deine Freigabe gebeten",
@@ -5650,7 +5642,8 @@
       "proposal": "Hat eine Änderung vorgeschlagen",
       "agent": "Hat einen neuen Agenten vorgeschlagen",
       "team": "Hat ein Team vorgeschlagen",
-      "code": "Hat eine Code-Sitzung vorgeschlagen"
+      "code": "Hat eine Code-Sitzung vorgeschlagen",
+      "event": "Hat einen Termin vorgeschlagen"
     },
     "kindDoneOther": {
       "approval": "Hat um Freigabe gebeten",
@@ -5658,11 +5651,35 @@
       "browser": "Brauchte jemanden im Browser",
       "desktop": "Brauchte jemanden am Computer"
     },
+    "card": {
+      "approval": "Freigabeanfrage",
+      "secret": "Secret-Anfrage",
+      "question": "Frage",
+      "location": "Standortanfrage",
+      "browser": "Hilfe im Browser",
+      "desktop": "Hilfe am Computer",
+      "proposal": "Änderungsvorschlag",
+      "agent": "Neuer Agent",
+      "team": "Neues Team",
+      "firstTask": "Erste Aufgabe",
+      "code": "Code-Sitzung",
+      "event": "Terminvorschlag"
+    },
     "waitingYou": "wartet auf dich",
     "waitingFor": "wartet auf {{name}}",
     "seeChange": "Änderung ansehen",
     "seeScreen": "Bildschirm ansehen",
     "otherAnswer": "Andere Antwort",
+    "dock": {
+      "label_one": "Eine Anfrage wartet auf dich",
+      "label_other": "{{count}} Anfragen warten auf dich",
+      "count": "{{at}} von {{count}}",
+      "previous": "Vorherige Anfrage",
+      "next": "Nächste Anfrage",
+      "fold": "Anfrage einklappen",
+      "unfold": "Anfrage öffnen",
+      "below": "Anzeigen"
+    },
     "bar": {
       "approval": "<b>{{name}}</b> wartet auf deine Freigabe",
       "secret": "<b>{{name}}</b> wartet auf ein Secret",
@@ -5675,6 +5692,7 @@
       "team": "<b>{{name}}</b> schlägt ein Team vor",
       "firstTask": "<b>{{name}}</b> schlägt eine erste Aufgabe vor",
       "code": "<b>{{name}}</b> schlägt eine Code-Sitzung vor",
+      "event": "<b>{{name}}</b> schlägt einen Termin vor",
       "more": "+{{count}}",
       "here_one": "{{count}} wartet hier auf dich",
       "here_other": "{{count}} warten hier auf dich",
@@ -5712,6 +5730,9 @@
     "askPlain": "Ich brauche dein OK, um weiterzumachen:",
     "askPlainOther": "Ich brauche ein OK, um weiterzumachen:",
     "seeDetails": "Details ansehen",
+    "hideDetails": "Details ausblenden",
+    "command": "Befehl",
+    "commandIn": "Befehl in {{language}}",
     "notNow": "Nicht jetzt",
     "askMany_one": "Ich brauche dein OK, damit das weitergeht:",
     "askMany_other": "Ich brauche dein OK, damit diese {{count}} weitergehen:",
@@ -5730,16 +5751,16 @@
     "always": {
       "button": "Immer freigeben",
       "reads": "Lesezugriffe immer freigeben",
-      "note": "Gilt ab jetzt für {{actions}}, mit beliebigen Werten. Rückgängig: Tools und Zugriff, auf der Seite von {{name}}.",
-      "noteTarget": "Gilt ab jetzt für {{actions}}. Rückgängig: Tools und Zugriff, auf der Seite von {{name}}.",
-      "noteCommand": "Gilt ab jetzt für {{actions}} auf dem Computer, mit beliebigen Argumenten. Rückgängig: Tools und Zugriff, auf der Seite von {{name}}.",
+      "note": "Gilt ab jetzt für {{actions}}, mit beliebigen Werten. Rückgängig: Apps, auf der Seite von {{name}}.",
+      "noteTarget": "Gilt ab jetzt für {{actions}}. Rückgängig: Apps, auf der Seite von {{name}}.",
+      "noteCommand": "Gilt ab jetzt für {{actions}} auf dem Computer, mit beliebigen Argumenten. Rückgängig: Apps, auf der Seite von {{name}}.",
       "computer": "Befehle auf dem Computer",
-      "noteReads": "Gilt ab jetzt nur für Lesezugriffe von {{actions}} in diesem Projekt ({{target}}). Was Daten ändert, fragt weiter nach. Rückgängig: Tools und Zugriff, auf der Seite von {{name}}.",
-      "noteReadsAll": "Gilt ab jetzt nur für Lesezugriffe von {{actions}} über diese Verbindung. Was Daten ändert, fragt weiter nach. Rückgängig: Tools und Zugriff, auf der Seite von {{name}}.",
+      "noteReads": "Gilt ab jetzt nur für Lesezugriffe von {{actions}} in diesem Projekt ({{target}}). Was Daten ändert, fragt weiter nach. Rückgängig: Apps, auf der Seite von {{name}}.",
+      "noteReadsAll": "Gilt ab jetzt nur für Lesezugriffe von {{actions}} über diese Verbindung. Was Daten ändert, fragt weiter nach. Rückgängig: Apps, auf der Seite von {{name}}.",
       "readsRule": "Lesezugriffe von {{tool}}",
       "pushTo": "Push auf {{branch}} in {{repo}}",
       "done": "Freigegeben. {{name}} fragt dafür nicht mehr nach.",
-      "undoHere": "Zum Rückgängigmachen geh auf der Seite von {{name}} zu Tools und Zugriff.",
+      "undoHere": "Zum Rückgängigmachen geh auf der Seite von {{name}} zu Apps.",
       "open": "Öffnen",
       "routine": "Immer in dieser Routine",
       "thisRoutine": "Diese Routine",
@@ -5825,7 +5846,8 @@
       "leavesPersonal": "Geht an jemand anderen · kann nicht rückgängig gemacht werden",
       "noUndo": "Kann nicht rückgängig gemacht werden",
       "revert": "Mit einem Revert rückgängig zu machen",
-      "unsent": "Bleibt in den Entwürfen: Es wird nichts gesendet"
+      "unsent": "Bleibt in den Entwürfen: Es wird nichts gesendet",
+      "computer": "Kann Dateien auf dem Computer ändern, auf dem er arbeitet"
     },
     "seeWholeText": "Ganzen Text ansehen",
     "requestDetails": "Details der Anfrage",
@@ -5845,9 +5867,9 @@
       "unapproved": "Niemand hat es rechtzeitig freigegeben, also ist nichts passiert."
     },
     "titles": {
-      "run_code": "{{language}}-Code ausführen",
+      "run_code": "Einen Befehl ausführen",
       "upload_file": "{{path}} an Drive senden",
-      "run_skill_script": "Skript {{path}} des Skills {{skill}} ausführen",
+      "run_skill_script": "Den Skill {{skill}} nutzen",
       "post_message": "In #{{channel}} posten",
       "request_permission": "Einschalten: {{permission}}",
       "delete_branches_one": "{{count}} Branch in {{repo}} löschen",
@@ -5930,7 +5952,8 @@
       "send": "Senden"
     },
     "waiting": {
-      "title": "Wartet auf dich"
+      "title": "Wartet auf dich",
+      "hint": "Hier erscheinen Freigabeanfragen, Fragen und Erwähnungen."
     },
     "working": {
       "title": "Arbeitet gerade",
@@ -5990,13 +6013,25 @@
       "budget_low_other": "Die Budgets von {{names}} sind fast aufgebraucht.",
       "computer_one": "{{names}} ist offline, Agenten warten.",
       "computer_other": "{{names}} sind offline, Agenten warten.",
+      "access_gap_one": "Deine Agenten bekommen von {{names}} immer wieder dieselbe Ablehnung. Ein neuer Versuch ändert nichts, also gib Zugriff oder sag ihnen, wer das kann.",
+      "access_gap_other": "Deine Agenten bekommen von {{names}} immer wieder dieselben Ablehnungen. Ein neuer Versuch ändert nichts, also gib Zugriff oder sag ihnen, wer das kann.",
+      "always_candidate_one": "Diese Woche hast du jede Anfrage von {{names}} freigegeben und keine abgelehnt.",
+      "always_candidate_other": "Diese Woche hast du jede Anfrage von {{names}} freigegeben und keine abgelehnt.",
+      "routines_orphaned_one": "{{names}} wurde archiviert, und die Updates seiner Dashboards haben aufgehört. Gib sie einem anderen Agenten.",
+      "routines_orphaned_other": "{{names}} wurden archiviert, und die Updates ihrer Dashboards haben aufgehört. Gib sie anderen Agenten.",
+      "plan_limit_one": "{{names}} hat heute sein Limit erreicht, während mehrere Agenten darauf warten.",
+      "plan_limit_other": "{{names}} haben heute ihre Limits erreicht, während mehrere Agenten darauf warten.",
       "ownSignIn": "{{cli}} auf {{computer}}",
       "act": {
         "sign_in": "Erneut anmelden",
         "held": "Konto ansehen",
         "reconnect": "Neu verbinden",
         "budget": "Budget erhöhen",
-        "computer": "Computer wechseln"
+        "computer": "Computer wechseln",
+        "access": "Zugriff ansehen",
+        "approvals": "Freigaben einstellen",
+        "routines": "Routinen ansehen",
+        "plan": "KI-Konten ansehen"
       }
     },
     "docTitleUnread": "({{count}}) Posteingang",
@@ -6620,7 +6655,6 @@
           "row": "Für andere Agenten verwenden",
           "rowLine": "Dieselbe KI, dasselbe Modell, derselbe Aufwand und dieselbe Autonomie",
           "title": "Für andere Agenten verwenden",
-          "sub": "Sie denken dann mit {{setup}}.",
           "all": "Alle",
           "allLine_one": "{{count}} Agent kann es übernehmen",
           "allLine_other": "{{count}} Agenten können es übernehmen",
@@ -6829,7 +6863,7 @@
     "tabs": {
       "overview": "Übersicht",
       "instructions": "Anweisungen",
-      "access": "Tools und Zugriff",
+      "access": "Apps",
       "skills": "Skills",
       "memory": "Gedächtnis",
       "files": "Dateien",
@@ -7693,8 +7727,8 @@
         "lead": "Schreib wie für einen neuen Kollegen: was zu tun ist, was zu vermeiden ist und wen man um Hilfe bittet."
       },
       "tools": {
-        "name": "Tools und Zugriff",
-        "title": "Tools und Zugriff",
+        "name": "Apps",
+        "title": "Apps",
         "leadNoAccess": "{{name}} startet ohne Zugriff auf die Apps des Workspace.",
         "leadNoAccess_female": "{{name}} startet ohne Zugriff auf die Apps des Workspace."
       },
@@ -8438,9 +8472,6 @@
       "roleSaved": "{{email}} tritt als {{roles}} bei."
     },
     "suggest": {
-      "lead_one": "{{names}} lädt hier Personen ein und bestätigt deine Vorschläge.",
-      "lead_other": "{{names}} laden hier Personen ein und bestätigen deine Vorschläge.",
-      "leadNoNames": "Wer hier Personen einlädt, bestätigt deine Vorschläge.",
       "button": "Jemanden vorschlagen",
       "dialogTitle": "Jemanden für {{org}} vorschlagen",
       "dialogText": "Wer einlädt, bestätigt ihn, und die Person bekommt die Einladung per E-Mail.",
@@ -9230,7 +9261,6 @@
       "criterionShort": "Kriterium bearbeiten",
       "hint": "Wird gespeichert, wenn du das Feld verlässt oder Esc drückst."
     },
-    "askTitle": "{{name}} bitten, diese Aufgabe zu erledigen",
     "after": {
       "label": "Nach einer Aufgabe",
       "value": "Nach #{{number}}",
@@ -9241,8 +9271,6 @@
       "waits": "{{name}} beginnt, wenn #{{number}} erledigt ist",
       "startNow": "Jetzt beginnen"
     },
-    "askText": "{{name}} liest, was er braucht, kommentiert hier den Plan und setzt ihn um.",
-    "askText_female": "{{name}} liest, was sie braucht, kommentiert hier den Plan und setzt ihn um.",
     "askFirst": "Hilf mir, die ersten Aufgaben des Teams zu erstellen.",
     "askButton": "{{name}} fragen",
     "askSection": "Einen Agent fragen",
@@ -9930,8 +9958,7 @@
       "skipped_one": "{{count}} übersprungen",
       "skipped_other": "{{count}} übersprungen",
       "failed_one": "{{count}} hat nicht funktioniert",
-      "failed_other": "{{count}} haben nicht funktioniert",
-      "none": "Keine Ausführungen diese Woche"
+      "failed_other": "{{count}} haben nicht funktioniert"
     },
     "usage": {
       "runs_one": "{{count}} Ausführung",
@@ -10328,7 +10355,7 @@
       "deniedBy": "Abgelehnt von {{name}} · {{time}}",
       "alwaysBy": "In dieser Mission erlaubt von {{name}} · {{time}}: {{rules}}",
       "alwaysAgent": "Immer für diesen Agenten genehmigen",
-      "alwaysAgentHint": "Immer für diesen Agenten genehmigen erlaubt {{kind}} mit beliebigen Argumenten, in jeder Mission und jedem Gespräch. Rückgängig: Tools und Zugriff, auf der Seite des Agenten.",
+      "alwaysAgentHint": "Immer für diesen Agenten genehmigen erlaubt {{kind}} mit beliebigen Argumenten, in jeder Mission und jedem Gespräch. Rückgängig: Apps, auf der Seite des Agenten.",
       "alwaysAgentBy": "Für diesen Agenten erlaubt von {{name}} · {{time}}: {{kind}}",
       "state": {
         "allowed": "Freigegeben",
@@ -10535,7 +10562,6 @@
       "agentOn": "Auf {{computer}} · {{state}}",
       "open": "Neue Mission",
       "title": "Neue Mission",
-      "text": "Ein langes Projekt für einen Agenten. Er schlägt einen Plan vor, arbeitet auf seinem Computer und bittet im Thread um Entscheidungen und Prüfungen.",
       "goal": "Ziel",
       "goalPlaceholder": "Z. B. die Handy-App von agentes.chat in Expo bauen, auf Basis der aktuellen Web-App.",
       "agent": "Agent",
@@ -10549,7 +10575,6 @@
       "homeHint": "Die Mission bekommt einen Thread: Dort spricht {{name}}, bittet um Entscheidungen und zeigt seine Arbeit.",
       "homeHint_female": "Die Mission bekommt einen Thread: Dort spricht {{name}}, bittet um Entscheidungen und zeigt ihre Arbeit.",
       "offline": "{{name}} ist offline. Der Plan startet, sobald er wieder da ist.",
-      "approvals": "Standardmäßig fragen Merge, Deploy und Rollback nach Freigabe",
       "start": "Mission starten",
       "created": "Mission erstellt: {{name}} stellt den Plan zusammen.",
       "who": "Wer programmiert"
@@ -11119,6 +11144,13 @@
   },
   "calendar": {
     "title": "Kalender",
+    "create": "Erstellen",
+    "dayRoutines": "Routinen für diesen Tag",
+    "todayRoutines": "Heutige Routinen",
+    "allRoutines": "Alle Routinen anzeigen",
+    "seeDayRoutines": "Alle {{total}} für diesen Tag anzeigen",
+    "next30": "Nächste 30 Tage",
+    "emptyDay": "Für diesen Tag ist nichts geplant.",
     "prev": {
       "day": "Vorheriger Tag",
       "week": "Vorherige Woche",
@@ -11224,7 +11256,6 @@
       "participants": "Teilnehmende",
       "participantsSearch": "Personen und Agenten suchen",
       "participantsEmpty": "Niemand mit diesem Namen.",
-      "participantsHelp": "Teilnehmende Agenten bekommen die Agenda und können vorab eine Zusammenfassung vorbereiten.",
       "location": "Ort oder Link",
       "locationPlaceholder": "Raum, Adresse oder Link zum Call",
       "description": "Beschreibung",
@@ -11531,7 +11562,6 @@
       "askLodi": "{{name}} fragen",
       "askPlaceholder": "Sag, was geändert werden soll. Z. B.: die Verkäufe pro Verkäufer hinzufügen",
       "askSend": "Anfragen",
-      "askHelp": "Nichts ändert sich, bis du es übernimmst.",
       "proposal": "{{name}} schlägt eine Änderung vor",
       "proposalAsked": "Du hast gebeten: „{{words}}“",
       "proposalSame": "Der Text bliebe gleich. Formuliere die Bitte anders.",
@@ -12428,10 +12458,6 @@
         "worktree": "Jede Anfrage in ihrem eigenen Worktree, mit Git, Dateien, Bildschirm und Terminal",
         "anyAi": "Jede KI: Claude Code, Codex, OpenCode oder ein Modell per Schlüssel",
         "beside": "Dateien bearbeiten und ein Terminal neben der Unterhaltung öffnen"
-      },
-      "removed": {
-        "paste": "Code zwischen Chat und Editor hin- und herkopieren",
-        "watch": "Aufs Terminal starren, bis der Agent fertig ist"
       }
     },
     "title": "Code",
@@ -13042,7 +13068,6 @@
     "edit": "Bearbeiten",
     "editorLabel": "Text von {{title}}",
     "rename": "Umbenennen",
-    "renameHelp": "Links darauf folgen dem neuen Namen.",
     "renamed": "Seite umbenannt.",
     "aside": "Über die Seite",
     "outline": "Auf dieser Seite",
@@ -13068,7 +13093,6 @@
       "folderPlaceholder": "Prozesse",
       "title": "Titel",
       "folder": "Ordner (optional)",
-      "folderHelp": "Nutze / für Unterordner: Prozesse/Vertrieb.",
       "required": "Gib der Seite einen Titel."
     },
     "editor": {
@@ -13244,7 +13268,6 @@
     "deleteTitle": "{{title}} in den Papierkorb verschieben?",
     "deleteText": "Sie kommt 30 Tage in den Papierkorb des Wikis und lässt sich dort wiederherstellen. Solange werden Links darauf zu „Seite erstellen“.",
     "deleted": "{{title}} in den Papierkorb verschoben.",
-    "noBacklinksHint": "Noch verlinkt keine Seite hierher.",
     "allVersions": "Alle {{count}} Versionen ansehen",
     "historyText": "Jedes Speichern ist eine Version, mit wer sie erstellt und wer darum gebeten hat.",
     "pickVersion": "Wähle eine Version, um zu sehen, was sich geändert hat.",
@@ -13257,8 +13280,7 @@
       "week_one": "{{count}} Abruf diese Woche",
       "week_other": "{{count}} Abrufe diese Woche",
       "last": "{{name}} hat sie {{when}} genutzt",
-      "lastIn": "{{name}} hat sie {{when}} genutzt, beim Antworten in #{{channel}}",
-      "none": "Noch hat kein Agent sie genutzt."
+      "lastIn": "{{name}} hat sie {{when}} genutzt, beim Antworten in #{{channel}}"
     },
     "editedWhen": "hat {{when}} bearbeitet",
     "access": {
@@ -14039,11 +14061,12 @@
     "reopen": "Wieder anzeigen",
     "answeredBy": "{{name}} hat gewählt",
     "failed": "Deine Auswahl wurde nicht gesendet. Versuch es noch einmal.",
-    "tooLongFix": "Kürze die Antwort."
+    "tooLongFix": "Kürze die Antwort.",
+    "recommended": "Empfohlen",
+    "goingWith": "Damit geht es weiter"
   },
   "drive": {
     "title": "Drive",
-    "subtitle": "Alles, was Personen und Agenten erstellt oder hochgeladen haben.",
     "search": "Dateien durchsuchen",
     "loadMore": "Mehr laden",
     "kind": "Typ",
@@ -14234,9 +14257,14 @@
     "s3": "Dein eigener Speicher",
     "s3Text": "Cloudflare R2, Amazon S3, Backblaze B2 oder ein anderer S3-kompatibler Dienst.",
     "current": "In Verwendung",
+    "split": {
+      "files": "Dateien",
+      "computer": "Computer des Workspace"
+    },
     "computer": {
       "title": "Computer des Workspace",
       "used": "{{used}} von {{size}} belegt",
+      "inUse": "{{used}} belegt",
       "bar": "Festplatte des Workspace-Computers",
       "measuring": "Es wird gemessen, was den Platz belegt.",
       "part": {
@@ -14250,7 +14278,7 @@
       },
       "full": "Fast voll, noch {{free}} frei. Ein Agent kann Caches und temporäre Dateien leeren und löschen, was niemand mehr nutzt.",
       "ask": "Schaffe Platz auf dem Computer des Workspace: Leere Caches und temporäre Dateien (Paketmanager, Browser, Build-Tools), node_modules-Ordner und Container-Images, die niemand nutzt, und sag mir dann, was sonst am meisten Platz belegt.",
-      "bigger": "Ein anderer Plan hat eine Festplatte mit {{gb}} GB."
+      "bigger": "Ein anderer Plan hat {{gb}} GB Speicher."
     },
     "usage": {
       "files": "{{size}} an Dateien",
@@ -16267,6 +16295,9 @@
       "share_dashboard": "Dashboard teilen",
       "create_widget": "Widget erstellen",
       "update_widget": "Widget ändern",
+      "read_widget": "Widget lesen",
+      "edit_widget": "Widget ändern",
+      "refresh_widget": "Widget aktualisieren",
       "load_skill": "Skill öffnen",
       "read_skill_file": "Skill-Datei lesen",
       "update_skill": "Skill ändern",
@@ -16451,7 +16482,8 @@
       "picked_one": "{{count}} Agent ausgewählt",
       "picked_other": "{{count}} Agenten ausgewählt",
       "done": "Fertig",
-      "levelOf": "Zugriff von {{name}}"
+      "levelOf": "Zugriff von {{name}}",
+      "all": "Alle auswählen"
     },
     "adjust": "Anpassen",
     "opening": "Seite von {{name}} wird geöffnet…",
@@ -16633,6 +16665,10 @@
     "done": {
       "title": "{{name}} verbunden",
       "everyone": "Jeder Agent kann ihn nutzen.",
+      "some_one": "{{names}} kann ihn nutzen.",
+      "some_other": "{{names}} können ihn nutzen.",
+      "someMore": "{{names}} und {{count}} weitere können ihn nutzen.",
+      "nobody": "Noch kann ihn kein Agent nutzen.",
       "asks_one": "{{count}} Aktion fragt im Chat nach Freigabe.",
       "asks_other": "{{count}} Aktionen fragen im Chat nach Freigabe.",
       "adjust": "Anpassen",
@@ -18201,14 +18237,14 @@
       "confirm": "Öffne die Erweiterung agentes.chat",
       "toolbar": "Wähle im Erweiterungsmenü des Browsers agentes.chat und klicke auf Verbinden.",
       "useCode": "Code verwenden",
-      "private": "Du wählst die Tabs aus, in denen der Agent arbeiten darf.",
+      "private": "Der Agent arbeitet nur in Tabs, die er öffnet oder die du teilst.",
       "generate": "Code erstellen",
       "setup": "Öffne die Erweiterung agentes.chat im Browserprofil, das du verbinden möchtest.",
       "paste": "Füge den Code innerhalb von 5 Minuten in die Erweiterung ein. Er gilt nur einmal. Behalte ihn für dich.",
       "expired": "Dieser Code ist abgelaufen. Erstelle einen neuen.",
       "choose": "Agenten auswählen",
       "agents": "Zugelassene Agenten",
-      "access": "Teile einen Tab in der Erweiterung und schicke dem Agenten eine Direktnachricht. Du kannst jederzeit übernehmen.",
+      "access": "Frag per Direktnachricht. Der Agent öffnet die Websites, die er braucht, und du kannst jederzeit übernehmen.",
       "none": "Keine Agenten zugelassen",
       "empty": "Erlaube einem Agenten in seinen Einstellungen den Browserzugriff, damit er hier erscheint.",
       "remove": "Die Agenten verlieren den Zugriff auf diesen Browser. Erstelle zum erneuten Verbinden einen neuen Code."
@@ -19562,6 +19598,21 @@
   "settings": {
     "notOpen": "Deine Rolle in diesem Workspace öffnet {{section}} nicht. Wer die Rollen verwaltet, kann es für dich freigeben.",
     "nav": "Bereiche der Einstellungen",
+    "sounds": {
+      "title": "Töne",
+      "style": "Stil",
+      "volume": "Lautstärke",
+      "volumeQuiet": "Leise",
+      "volumeNormal": "Normal",
+      "volumeLoud": "Laut",
+      "group": {
+        "messages": "Nachrichten und Hinweise",
+        "ringing": "Klingeln",
+        "calls": "Beginn und Ende eines Anrufs",
+        "people": "Jemand tritt einem Anruf bei oder verlässt ihn",
+        "mic": "Stummschalten und wieder einschalten"
+      }
+    },
     "thisDevice": {
       "title": "Dieser {{device}}",
       "section": {
@@ -19691,10 +19742,11 @@
         "bubbles": "Blasen",
         "compact": "Kompakt",
         "toneDms": "Meine Nachrichten in Direktnachrichten",
-        "toneDmsHelp": "In der Farbe des Agenten, mit dem du schreibst",
+        "toneDmsHelp": "Neutral oder in der Farbe des Agenten",
         "toneChannels": "Meine Nachrichten in Kanälen",
         "toneChannelsPersonal": "Meine Nachrichten in Gruppen",
-        "toneChannelsHelp": "In Blau",
+        "toneChannelsHelp": "Neutral oder blau",
+        "toneInk": "Neutral",
         "toneLight": "Hell",
         "toneStrong": "Kräftig",
         "openAt": "Wenn ich eine Unterhaltung öffne, bring mich zu",
@@ -19704,6 +19756,8 @@
         "textSizeHelp": "Für Nachrichten, in allen Unterhaltungen und auf all deinen Geräten",
         "fullMessages": "Nachrichten vollständig anzeigen",
         "fullMessagesHelp": "Lange Nachrichten ohne „Mehr anzeigen“, in allen Unterhaltungen und auf all deinen Geräten",
+        "dockRequests": "Anfragen über dem Nachrichtenfeld",
+        "dockRequestsHelp": "Freigaben und Fragen, die auf dich warten, bleiben über dem Nachrichtenfeld, mit einer Zeile im Gespräch",
         "textSizePhone": "Gilt für die ganze App, zusätzlich zur Textgröße deines Handys",
         "textXs": "Kleiner",
         "textSm": "Klein",
@@ -19734,7 +19788,6 @@
           "title": "Hintergrund",
           "help": "Ändert sich nur für dich, auf all deinen Geräten",
           "rowHelp": "Hinter jeder Unterhaltung, nur für dich, außer eine Unterhaltung hat über ihr Menü einen eigenen.",
-          "rowSub": "Nur für dich, in jeder Unterhaltung",
           "onlyHere": "Nur in {{name}}, nur für dich",
           "none": "Kein Hintergrund",
           "sameAsOthers": "Wie die anderen Unterhaltungen",
@@ -20008,6 +20061,15 @@
   "usageOverview": {
     "title": "Wie viel verbraucht wurde",
     "situation": "Stand der Dinge",
+    "pick": {
+      "label": "Konto",
+      "all": "Alle Konten"
+    },
+    "details": "Details ansehen",
+    "limits": "Limits jetzt",
+    "removedNote": "Dieses Konto ist auf keinem Computer mehr. Seine Nutzung zählt hier weiter.",
+    "oldNote": "Nutzung aus der Zeit, bevor Konten erfasst wurden, daher ist nicht bekannt, über welches Konto sie lief.",
+    "apiNone": "Derzeit denkt kein Agent über die API.",
     "state": {
       "short": "Reicht nicht",
       "at": "Am Limit",
@@ -20087,6 +20149,7 @@
     },
     "days": {
       "label": "Tokens nach Tag und Modell",
+      "byAccount": "Tokens nach Tag und Konto",
       "average": "Schnitt an Werktagen · {{value}}",
       "ahead": "die restlichen Tage, im heutigen Tempo",
       "today": "heute",
@@ -20094,8 +20157,12 @@
     },
     "byModel": "Nach Modell",
     "byAgent": "Nach Agent",
+    "byAccount": "Nach Konto",
+    "notUsed": "In diesem Zeitraum nicht genutzt",
     "otherModels_one": "Ein weiteres Modell",
     "otherModels_other": "{{count}} weitere Modelle",
+    "otherAccounts_one": "Ein weiteres Konto",
+    "otherAccounts_other": "{{count}} weitere Konten",
     "kinds": {
       "label": "Tokens nach Art",
       "input": "Eingabe",
@@ -20691,8 +20758,8 @@
       "other": "Hinweis für {{name}}",
       "joined_one": "{{who}} ist dem Kanal beigetreten",
       "joined_other": "{{who}} sind dem Kanal beigetreten",
-      "joinedBy_one": "{{who}} ist dem Kanal beigetreten · hinzugefügt von {{by}}",
-      "joinedBy_other": "{{who}} sind dem Kanal beigetreten · hinzugefügt von {{by}}",
+      "joinedBy_one": "{{by}} hat {{who}} zum Kanal hinzugefügt",
+      "joinedBy_other": "{{by}} hat {{who}} zum Kanal hinzugefügt",
       "left": "{{who}} hat den Kanal verlassen",
       "wakeSkipped": "Die Erwähnung von {{name}} hat {{agents}} nicht erreicht",
       "wakeSkippedAnon": "Die Erwähnung von {{name}} hat keinen anderen Agenten erreicht",
@@ -21450,7 +21517,7 @@
     },
     "request_public_link": {
       "label": "Öffentlichen Link anfordern",
-      "description": "Bittet dich um Bestätigung für einen öffentlichen Link zu einer Drive-Datei, einem Ordner oder der gemeinsamen Ablage."
+      "description": "Bittet dich um Bestätigung für einen öffentlichen Link zu einer einzelnen Drive-Datei."
     },
     "list_issues": {
       "label": "Aufgaben ansehen",
@@ -22312,7 +22379,7 @@
     "planMonth": "{{plan}}, monatlich",
     "planYear": "{{plan}}, jährlich",
     "people": "Personen",
-    "files": "Dateien",
+    "storage": "Speicher",
     "usedOf": "{{used}} von {{limit}}",
     "seatsPaid_one": "{{count}} bezahlter Platz",
     "seatsPaid_other": "{{count}} bezahlte Plätze",
@@ -22711,14 +22778,14 @@
       "screensMissing": "{{computer}} kann noch keine Bildschirme zeigen. Dort:",
       "outdated": "Aktualisiere agentes auf {{computer}}, um den Bildschirm von {{name}} zu sehen.",
       "noScreen": "{{name}} hat hier keinen Bildschirm zum Anzeigen",
-      "noScreenHelp": "Erlaube den Bildschirm oder den Browser unter Tools und Zugriff.",
+      "noScreenHelp": "Erlaube den Bildschirm oder den Browser unter Apps.",
       "noComputer": "Wähle einen Computer für {{name}}.",
       "browserOff": "Der Browser von {{name}} ist auf {{computer}} aus",
       "forbidden": "Du kannst diesen Computer nicht sehen.",
       "noRole": "Deine Rolle gibt dir keinen Zugang zu den Computern der Agenten."
     },
     "closeAsk": "{{name}} wartet 2 Min., bis du zurückkommst.",
-    "openAccess": "Tools und Zugriff öffnen",
+    "openAccess": "Apps öffnen",
     "kept": {
       "title": "Läuft weiter",
       "meta": "{{name}} · seit {{since}} · {{until}}",
@@ -22846,8 +22913,6 @@
       "computerWait": "Wartet auf den Computer",
       "computerWaitNext": "Geht weiter, wenn er bereit ist",
       "computerOfflineNext": "Geht weiter, wenn er an ist",
-      "okNext": "Geht weiter, sobald jemand freigibt",
-      "answerNext": "Geht weiter, sobald jemand antwortet",
       "back": "Geht {{when}} weiter",
       "whenRenews": "nach der Erneuerung",
       "whenSoon": "gleich"
@@ -23202,7 +23267,6 @@
   },
   "dashboards": {
     "title": "Dashboards",
-    "subtitle": "Zahlen und Diagramme, die die Agenten aktuell halten.",
     "new": "Neues Dashboard",
     "back": "Dashboards",
     "home": "Mein Start",
@@ -23211,6 +23275,13 @@
     "stopOnHome": "Von Start entfernen",
     "onHome": "Auf Start",
     "onHomeDone": "Start zeigt jetzt dieses Dashboard",
+    "switch": "Dashboard wechseln",
+    "seeAllBoards": "Alle Dashboards anzeigen",
+    "workspaceDefault": "Workspace-Standard",
+    "makeDefault": "Als Standard für alle festlegen",
+    "clearDefault": "Standard für alle entfernen",
+    "defaultHint": "Aktuelle und neue Mitglieder sehen dieses Dashboard auf Start, sofern sie kein anderes auswählen.",
+    "clearDefaultHint": "Wer dem Workspace-Standard folgt, sieht wieder „Mein Start“.",
     "groups": {
       "workspace": "Workspace",
       "roles": "Deine Rollen",
@@ -23592,14 +23663,9 @@
     "never": "Ohne Ablaufdatum",
     "day": "24 Stunden",
     "file": "Alle mit dem Link können diese Version ohne Anmeldung ansehen und herunterladen.",
-    "files": "Alle mit dem Link können die gespeicherten Versionen ohne Anmeldung ansehen und herunterladen. Private Dateien, Gespräche und spätere Uploads bleiben ausgeschlossen.",
-    "countLabel": "Zu teilende Dateien · {{total}}",
-    "empty": "Hier gibt es keine mit dem ganzen Arbeitsbereich geteilten Dateien.",
-    "tooMany": "Wähle zum Teilen per Link einen Ordner mit höchstens {{limit}} Dateien.",
     "loading": "Link wird geprüft",
     "failed": "Der Link konnte nicht geprüft werden. Versuche es erneut.",
-    "review": "Die Auswahl hat sich geändert. Prüfe die Dateien, bevor du einen neuen Link erstellst.",
-    "shared": "Gemeinsamer Drive",
+    "review": "Die Datei oder ihr Link hat sich geändert. Prüfe beides, bevor du einen neuen Link erstellst.",
     "unavailable": "Dieser Link ist nicht verfügbar",
     "unavailableText": "Der Link ist möglicherweise abgelaufen oder wurde widerrufen. Bitte um einen neuen Link.",
     "noPreview": "Lade die Datei herunter, um sie auf deinem Gerät zu öffnen.",
@@ -23623,8 +23689,6 @@
     "agent": "Agent",
     "role": "Rolle",
     "remove": "{{name}} entfernen",
-    "admins": "Administratoren sehen es immer.",
-    "adminsPersonal": "Wer hier alles verwaltet, sieht es auch.",
     "copyLink": "Link kopieren",
     "copied": "Link kopiert.",
     "onlyHere": "Wer nicht in dieser Unterhaltung ist, kann den Link nicht öffnen.",
@@ -23932,12 +23996,12 @@
     "onMonth": "Du nutzt jetzt {{plan}}, monatlich",
     "onYear": "Du nutzt jetzt {{plan}}, jährlich",
     "room": {
-      "both_one": "Platz für {{people}} Person und {{files}} an Dateien.",
-      "both_other": "Platz für {{people}} Personen und {{files}} an Dateien.",
-      "people_one": "Platz für {{people}} Person, ohne Limit für Dateien.",
-      "people_other": "Platz für {{people}} Personen, ohne Limit für Dateien.",
-      "files": "Platz für {{files}} an Dateien, ohne Limit für Personen.",
-      "none": "Kein Limit für Personen oder Dateien."
+      "both_one": "Platz für {{people}} Person und {{files}} Speicher.",
+      "both_other": "Platz für {{people}} Personen und {{files}} Speicher.",
+      "people_one": "Platz für {{people}} Person, ohne Limit für Speicher.",
+      "people_other": "Platz für {{people}} Personen, ohne Limit für Speicher.",
+      "files": "Platz für {{files}} Speicher, ohne Limit für Personen.",
+      "none": "Kein Limit für Personen oder Speicher."
     },
     "computer": {
       "on": "Dein Computer läuft.",
@@ -24635,9 +24699,6 @@
       "slides": "Präsentation",
       "canvas": "Whiteboard",
       "document": "Dokument",
-      "spreadsheetHint": "Zahlen und Formeln, im Team",
-      "slidesHint": "Folien zum Zeigen",
-      "canvasHint": "Bilder, Notizen und lose Ideen",
       "untitled": {
         "spreadsheet": "Unbenannte Tabelle",
         "slides": "Unbenannte Präsentation",
@@ -25838,6 +25899,20 @@
       "needs": "Ein Google Cloud-Dienstkonto mit seinem JSON-Schlüssel, eingeladen in der Play Console. Die nächsten Bildschirme zeigen die Adresse, die du einladen musst.",
       "done": "{{name}} sieht deine Apps: {{account}}. Jedes Release fragt dich."
     },
+    "heygen": {
+      "name": "HeyGen",
+      "text": "Ein Agent erstellt KI-Avatar-Videos in deinem HeyGen-Konto, aus einem Skript oder einer kurzen Idee.",
+      "how": "Anmeldung mit einem Code, in einer Minute",
+      "asks": "Jedes Video fragt dich",
+      "can": {
+        "1": "Avatar-Videos aus einem Skript oder einer kurzen Idee erstellen",
+        "2": "Deine Avatare, Stimmen, Stile und Vorlagen nutzen",
+        "3": "Deine Videos finden und zum Teilen herunterladen",
+        "ask": "Etwas in HeyGen erstellen, ändern oder löschen braucht immer deine Freigabe"
+      },
+      "needs": "Ein HeyGen-Konto. Du meldest dich einmal an und tippst dazu einen Code auf der Website von HeyGen ein.",
+      "done": "{{name}} erstellt jetzt Videos auf HeyGen als {{account}}."
+    },
     "flow": {
       "title": "{{plugin}} für {{name}}",
       "doneTitle": "{{plugin}} verbunden",
@@ -25848,6 +25923,7 @@
         "scan": "Code wird erstellt",
         "signIn": "Anmeldung läuft",
         "ask": "Warten auf den Zugriff",
+        "device": "Anmeldung mit einem Code",
         "check": "Konto wird geprüft"
       },
       "goesOn": "Es geht von selbst weiter. Du kannst dieses Fenster schließen.",
@@ -25857,6 +25933,7 @@
       "whenAllowed": "Es geht von selbst weiter, sobald du es auf der Seite des Dienstes erlaubst.",
       "whenInvited": "Es geht von selbst weiter, sobald die Einladung ankommt.",
       "whenApiOn": "Es geht von selbst weiter, sobald die API eingeschaltet ist.",
+      "whenTyped": "Es geht von selbst weiter, sobald du den Code eintippst.",
       "continue": "Weiter",
       "connect": "Verbinden",
       "tryAgain": "Erneut versuchen",
@@ -25924,6 +26001,13 @@
       "waitingApi": "Warten auf die API. {{name}} prüft das selbst.",
       "apiText": "Noch ein Schritt: Aktiviere die Google Play Developer Reporting API im Projekt des Dienstkontos.",
       "openApi": "In Google Cloud öffnen"
+    },
+    "deviceFlow": {
+      "text": "Öffne {{plugin}}, melde dich bei dem Konto an, das {{name}} nutzen wird, und tippe diesen Code ein.",
+      "code": "Code zum Eintippen auf {{plugin}}",
+      "open": "{{plugin}} öffnen",
+      "expired": "Der Code ist abgelaufen.",
+      "newCode": "Neuen Code erstellen"
     },
     "state": {
       "ready": "Aktuell",
@@ -25995,6 +26079,7 @@
     "invite": "Agenten einladen",
     "inviteNone": "Alle Agenten, die du anrufen kannst, sind schon hier.",
     "inProgress": "Anruf läuft",
+    "nobody": "Niemand ist im Anruf",
     "withName": "Anruf mit {{name}}",
     "people_one": "{{count}} im Anruf",
     "people_other": "{{count}} im Anruf",
@@ -26013,6 +26098,7 @@
     "ring": {
       "title": "{{name}} ruft an",
       "place": "Sprachanruf in {{place}}",
+      "dm": "Sprachanruf",
       "decline": "Ablehnen",
       "reply": "Antworten",
       "answer": "Annehmen"

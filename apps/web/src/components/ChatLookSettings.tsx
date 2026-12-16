@@ -8,6 +8,7 @@ import {
   type ChatTone,
   chatLookOf,
   DEFAULT_TEXT_SIZE,
+  dockRequestsOf,
   facesShown,
   openAtOf,
   textSizeOf,
@@ -19,7 +20,7 @@ import {
   type Wallpaper,
   wallpaperHueOf,
 } from "@agenteschat/client/lib/wallpaper";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+import { modeKey } from "@agenteschat/client/lib/workspace-mode";
 import {
   agentGradient,
   Button,
@@ -46,7 +47,7 @@ import { wallpaperVars } from "@/lib/wallpaper-paint";
 /**
  * Aparência › Conversa (ADR 0159 addendum of 2026-12-13): how conversations look to me, on every device. Channels and
  * DMs side by side as they look now, drawn by the conversation's own code over the background, then one control for
- * each choice: each kind's style (a DM has two speakers, so bubbles say who spoke) and in Bolhas its Clara or Forte,
+ * each choice: each kind's style (a DM has two speakers, so bubbles say who spoke) and in Bolhas its tone,
  * the size of the words, the background, whole messages, where a conversation opens and how agents talk to me. The
  * phone's twin is Você › Aparência › Conversa.
  */
@@ -59,10 +60,8 @@ export function ChatLookSettings() {
   const [choosingWallpaper, setChoosingWallpaper] = useState(false);
   const wallpaperName = useWallpaperName();
   const prefs = org.chatPrefs;
-  // What each preview and select shows is what the conversations use: in a personal workspace, bubbles for its group
-  // conversations too (ADR 0159).
-  const channels = chatLookOf(prefs, false, isPersonal(org));
-  const dms = chatLookOf(prefs, true, isPersonal(org));
+  const channels = chatLookOf(prefs, false);
+  const dms = chatLookOf(prefs, true);
   const textSize = textSizeOf(prefs);
   const wallpaper = defaultWallpaperOf(prefs);
   const failed = () => toast.show(t("settings.account.activityFailed"));
@@ -75,6 +74,7 @@ export function ChatLookSettings() {
   };
   const styles = CHAT_STYLES.map((s) => ({ value: s, label: names[s] }));
   const tones = [
+    { value: "ink", label: t("settings.account.chat.toneInk") },
     { value: "light", label: t("settings.account.chat.toneLight") },
     { value: "strong", label: t("settings.account.chat.toneStrong") },
   ];
@@ -219,6 +219,13 @@ export function ChatLookSettings() {
           hint={t("settings.account.chat.fullMessagesHelp")}
         >
           <Switch checked={prefs?.fullMessages === true} onCheckedChange={(on) => save({ fullMessages: on })} />
+        </SettingRow>
+        <SettingRow
+          id="look-dock"
+          title={t("settings.account.chat.dockRequests")}
+          hint={t("settings.account.chat.dockRequestsHelp")}
+        >
+          <Switch checked={dockRequestsOf(prefs)} onCheckedChange={(on) => save({ dockRequests: on })} />
         </SettingRow>
         <SettingRow id="look-open-at" title={t("settings.account.chat.openAt")}>
           <Select

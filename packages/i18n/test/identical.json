@@ -365,9 +365,12 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "plugins.kind.plugin",
       "plugins.settings.title",
-      "codeSessions.summary.offline"
+      "codeSessions.summary.offline",
+      "settings.sounds.volume",
+      "settings.sounds.volumeNormal"
     ],
     "es": [
       "agentPage.voice.looks.natural",
@@ -680,13 +683,16 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "plugins.kind.plugin",
       "plugins.settings.title",
-      "settings.kinds.video"
+      "settings.kinds.video",
+      "settings.sounds.volumeNormal"
     ],
     "fr": [
       "callRecap.minutes",
       "chat.consultPair.exchangeQuestion",
+      "ask.card.question",
       "aiHub.detail.agents",
       "artifacts.versionShort",
       "surface.approval.pullRequest",
@@ -1236,6 +1242,7 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "plugins.kind.plugin",
       "plugins.settings.title",
       "plugins.agentLabel",
@@ -1243,7 +1250,10 @@
       "codeSessions.tabs.conversationN",
       "codeSessions.tabs.newConversation",
       "usageOverview.chart.budget",
-      "usageOverview.chart.budgetMoney"
+      "usageOverview.chart.budgetMoney",
+      "settings.sounds.style",
+      "settings.sounds.volume",
+      "settings.sounds.volumeNormal"
     ],
     "de": [
       "call.voiceWords.warm",
@@ -1734,6 +1744,7 @@
       "onboarding.import.choose.routine",
       "onboarding.import.choose.skill",
       "onboarding.import.choose.step.video",
+      "settings.account.chat.toneInk",
       "settings.account.chat.wallpaper.neutral.sand",
       "newAgentCard.proposal.routine.label",
       "newAgentCard.proposal.routine.lead",
@@ -1782,6 +1793,7 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "plugins.kind.plugin",
       "plugins.settings.title",
       "plugins.agentLabel",
@@ -1793,7 +1805,11 @@
       "settings.kinds.video",
       "access.kind.connectors",
       "connectors.title",
-      "settings.section.connectors"
+      "settings.section.connectors",
+      "agentPage.tabs.access",
+      "newAgent.steps.tools.name",
+      "newAgent.steps.tools.title",
+      "settings.sounds.volumeNormal"
     ],
     "it": [
       "artifacts.versionShort",
@@ -2227,12 +2243,15 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "plugins.kind.plugin",
       "plugins.settings.computerLabel",
       "codeSessions.summary.offline",
       "codeSessions.tabs.screenshot",
       "usageOverview.chart.budget",
-      "usageOverview.chart.budgetMoney"
+      "usageOverview.chart.budgetMoney",
+      "usageOverview.pick.label",
+      "settings.sounds.volume"
     ],
     "nl": [
       "call.voiceWords.warm",
@@ -2945,6 +2964,7 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "plugins.kind.plugin",
       "plugins.settings.title",
       "plugins.agentLabel",
@@ -2955,7 +2975,12 @@
       "usageOverview.chart.budget",
       "usageOverview.chart.budgetMoney",
       "usageOverview.total.month",
-      "usageOverview.total.lastMonth"
+      "usageOverview.total.lastMonth",
+      "usageOverview.pick.label",
+      "agentPage.tabs.access",
+      "newAgent.steps.tools.name",
+      "newAgent.steps.tools.title",
+      "settings.sounds.volume"
     ],
     "ja": [
       "artifacts.versionShort",
@@ -3151,6 +3176,7 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "format.tokensBillions"
     ],
     "ko": [
@@ -3341,6 +3367,7 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "format.tokensBillions"
     ],
     "zh-Hans": [
@@ -3521,6 +3548,7 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "format.tokensBillions"
     ],
     "id": [
@@ -3883,8 +3911,11 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "plugins.kind.plugin",
-      "codeSessions.summary.offline"
+      "codeSessions.summary.offline",
+      "settings.sounds.volume",
+      "settings.sounds.volumeNormal"
     ],
     "tr": [
       "artifacts.versionShort",
@@ -4118,7 +4149,9 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "plugins.heygen.name",
+      "settings.sounds.volumeNormal"
     ],
     "pl": [
       "artifacts.versionShort",
@@ -4474,6 +4507,7 @@
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
+      "plugins.heygen.name",
       "plugins.agentLabel",
       "codeSessions.summary.offline",
       "live.conversation.what.element",
@@ -4665,7 +4699,8 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "plugins.heygen.name"
     ]
   },
   "mobile-base": {
