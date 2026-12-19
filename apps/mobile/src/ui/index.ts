@@ -65,6 +65,7 @@ export {
   GroupedList,
   GroupedRow,
   type GroupedRowProps,
+  GroupedTextField,
 } from "./Grouped";
 export { HoldButton, type HoldButtonProps } from "./HoldButton";
 export { haptics } from "./haptics";
@@ -118,6 +119,7 @@ export {
 } from "./navigation";
 export { OptionTile } from "./OptionTile";
 export { OPTION_ROW } from "./option-row";
+export { PictureCarousel, type PictureCarouselProps } from "./PictureCarousel";
 export { PictureEdge } from "./PictureEdge";
 export { PresenceBadge, type PresenceBadgeProps, WithPresence } from "./PresenceBadge";
 export { PRESS_IN, PRESS_OUT, PressScale, type PressScaleProps, ROW_PRESS_DELAY } from "./PressScale";

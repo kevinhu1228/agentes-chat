@@ -68,6 +68,7 @@ mock.module("../src/calls/backgrounds", () => ({
 
 let peers: FakePeer<FakeMediaTrack>[] = [];
 let micDenied = false;
+let micAsked: unknown[] = [];
 let made: FakeMediaTrack[] = [];
 const newTrack = (kind: string, id: string) => {
   const t = new FakeMediaTrack(kind, id);
@@ -88,7 +89,8 @@ beforeAll(() => {
   Object.defineProperty(navigator, "mediaDevices", {
     configurable: true,
     value: {
-      getUserMedia: async (c: { audio?: boolean; video?: unknown }) => {
+      getUserMedia: async (c: { audio?: unknown; video?: unknown }) => {
+        if (c.audio) micAsked.push(c.audio);
         if (c.audio && micDenied) throw Object.assign(new Error("denied"), { name: "NotAllowedError" });
         return new FakeStream([c.audio ? newTrack("audio", "my-mic") : newTrack("video", "my-camera")]);
       },
@@ -112,6 +114,7 @@ afterEach(() => {
   peers = [];
   made = [];
   micDenied = false;
+  micAsked = [];
   cutouts = [];
   cutoutReady = Promise.resolve();
   cutoutFails = false;
@@ -185,6 +188,13 @@ describe("call media through the forwarding unit (web)", () => {
     expect(document.querySelectorAll("audio").length).toBe(0);
     expect(made.find((t) => t.id === "my-mic")?.stopped).toBe(true);
     expect(server.requests.at(-1)).toEqual({ op: "close", sessionId: "s1" });
+  });
+
+  test("my mic asks for voice isolation, keeping the browser's echo and noise handling, on the kept device too", async () => {
+    const { media } = await join([mic(ME)]);
+    await media.setDevice?.("audioinput", "desk-mic");
+    expect(micAsked).toEqual([{ voiceIsolation: true }, { voiceIsolation: true, deviceId: "desk-mic" }]);
+    media.disconnect();
   });
 
   test("faces, captions and activity come from agents only", async () => {
@@ -292,44 +302,20 @@ describe("call media through the forwarding unit (web)", () => {
   });
 });
 
-/** Someone's tile as each media path builds it, from that path's own form of the same marks. */
-const MEMBER_PATHS: {
-  path: "room" | "sfu";
-  member(s: (typeof MARK_SCENARIOS)[number]): Promise<CallMember | undefined>;
-}[] = [
-  {
-    path: "room",
-    async member(s) {
-      const { memberOf } = await import("../src/calls/media-room");
-      return (
-        memberOf({
-          identity: s.identity,
-          attributes: s.room,
-          isSpeaking: false,
-          isMicrophoneEnabled: true,
-          isCameraEnabled: false,
-          isScreenShareEnabled: false,
-        } as never) ?? undefined
-      );
-    },
-  },
-  {
-    path: "sfu",
-    async member(s) {
-      const { server, seen, media, event } = await join([mic(s.identity)]);
-      server.marks[s.identity] = s.sfu;
-      server.version++;
-      event({ type: "call.media", list: server.list() });
-      media.disconnect();
-      return byId(seen.members)[s.identity];
-    },
-  },
-];
+/** Someone's tile as the media builds it, from the marks the service keeps. */
+async function memberOf(s: (typeof MARK_SCENARIOS)[number]): Promise<CallMember | undefined> {
+  const { server, seen, media, event } = await join([mic(s.identity)]);
+  server.marks[s.identity] = s.sfu;
+  server.version++;
+  event({ type: "call.media", list: server.list() });
+  media.disconnect();
+  return byId(seen.members)[s.identity];
+}
 
-describe.each(MEMBER_PATHS)("a call's marks on the $path media (web)", ({ member }) => {
+describe("a call's marks (web)", () => {
   test.each(MARK_SCENARIOS)("$name", async (s) => {
     const agent = s.identity.startsWith("a:");
-    expect(await member(s)).toMatchObject({
+    expect(await memberOf(s)).toMatchObject({
       hand: s.shows.hand,
       quiet: agent && s.shows.quiet,
       screenOn: agent && s.shows.screen,

@@ -123,7 +123,7 @@ test("a call starts once per conversation: the next person joins it, and it ends
   await f.db.insert(schema.channelMembers).values({ orgId: f.org.id, channelId: room.id, userId: bia.id });
   const first = await startOrJoinCall(calls, f.owner.id, f.org.id, room.id);
   expect(first.call.state).toBe("live");
-  expect(first.join).toMatchObject({ kind: "room", token: expect.stringContaining(first.call.id) });
+  expect(first.join).toMatchObject({ kind: "sfu" });
   expect(voice.rooms.has(first.call.id)).toBe(true);
   await arrive(first.call.id, f.owner.id);
   const second = await startOrJoinCall(calls, bia.id, f.org.id, room.id);
@@ -275,7 +275,6 @@ test("no calls where the voice service doesn't serve the workspace, or the works
 });
 
 test("an sfu call: only a person in it takes media steps, and a session the service lost reads as media_gone", async () => {
-  voice.joinKind = "sfu";
   const room = await channel("standup-sfu");
   const gil = await addMember(f.db, f.org.id, "member", "gil");
   await f.db.insert(schema.channelMembers).values({ orgId: f.org.id, channelId: room.id, userId: gil.id });
@@ -327,7 +326,6 @@ test("an sfu call: only a person in it takes media steps, and a session the serv
 });
 
 test("an sfu call: a person's newer device takes the seat, and the older one is told so instead of taking it back", async () => {
-  voice.joinKind = "sfu";
   const room = await channel("standup-devices");
   const { call } = await startOrJoinCall(calls, f.owner.id, f.org.id, room.id);
   const step = (request: Parameters<typeof callMediaStep>[4]) =>
@@ -347,7 +345,6 @@ test("an sfu call: a person's newer device takes the seat, and the older one is 
 });
 
 test("an sfu call: a full call and a failing media server have their own codes; a leave never waits on the service", async () => {
-  voice.joinKind = "sfu";
   const room = await channel("standup-codes");
   const { call } = await startOrJoinCall(calls, f.owner.id, f.org.id, room.id);
   const real = voice.media;
@@ -623,7 +620,7 @@ test("a call whose last person dropped stays live for their rejoin, and ends onc
   await sweepCalls(calls);
   expect(await state(call.id)).toBe("live");
   const back = await callToken(calls, f.owner.id, f.org.id, call.id);
-  expect(back).toMatchObject({ kind: "room", token: expect.stringContaining(call.id) });
+  expect(back).toMatchObject({ kind: "sfu" });
   // On the way back: in once the voice service sees them arrive.
   expect((await participants(call.id)).find((p) => p.userId === f.owner.id)?.state).toBe("joining");
   later(1000);
@@ -912,7 +909,7 @@ test("a call the voice service closed gets its recap; a cut-off answer is asked 
   expect(callRecapOf(posted?.meta as Record<string, unknown>)?.decisions).toEqual(["Release on Friday"]);
 });
 
-test("a short call gets no recap", async () => {
+test("a short call gets no recap, a greeting an agent answered included", async () => {
   const room = await channel("short-call");
   await f.db.insert(schema.channelMembers).values({ orgId: f.org.id, channelId: room.id, agentId: f.agent.id });
   const { call } = await startOrJoinCall(calls, f.owner.id, f.org.id, room.id);
@@ -922,13 +919,45 @@ test("a short call gets no recap", async () => {
       id: "s1",
       type: "utterances",
       callId: call.id,
-      items: [{ speaker: `u:${f.owner.id}`, startMs: 0, endMs: 900, text: "hi there", lang: "en" }],
+      items: [
+        { speaker: `u:${f.owner.id}`, startMs: 0, endMs: 900, text: "hi there", lang: "en" },
+        { speaker: `a:${f.agent.id}`, startMs: 1500, endMs: 1500, text: "Hi!", lang: "en" },
+      ],
     },
   ]);
+  expect(await f.db.select().from(schema.callUtterances).where(eq(schema.callUtterances.callId, call.id))).toHaveLength(
+    2,
+  );
   await endCall(calls, call.id, "empty");
   expect(await postCallRecap({ ...calls, resolveModel: calls.recapModel }, call.id)).toBeNull();
   const [ended] = await f.db.select().from(schema.calls).where(eq(schema.calls.id, call.id));
   expect(ended?.recapMessageId).toBeNull();
+});
+
+test("a short call where an agent answered out loud gets its recap", async () => {
+  const room = await channel("quick-answers");
+  await f.db.insert(schema.channelMembers).values({ orgId: f.org.id, channelId: room.id, agentId: f.agent.id });
+  const { call } = await startOrJoinCall(calls, f.owner.id, f.org.id, room.id);
+  await arrive(call.id, f.owner.id);
+  await inviteAgent(calls, f.owner.id, f.org.id, call.id, f.agent.id);
+  await applyVoiceEvents(calls, [
+    {
+      id: "q1",
+      type: "utterances",
+      callId: call.id,
+      items: [
+        { speaker: `u:${f.owner.id}`, startMs: 0, endMs: 2000, text: "How many planets are there?", lang: "en" },
+        { speaker: `a:${f.agent.id}`, startMs: 3000, endMs: 3000, text: "There are eight planets.", lang: "en" },
+      ],
+    },
+  ]);
+  await endCall(calls, call.id, "empty");
+  const [ended] = await f.db.select().from(schema.calls).where(eq(schema.calls.id, call.id));
+  // Its card shows at once, writing, and the job fills it in.
+  expect(ended?.recapMessageId).not.toBeNull();
+  expect(await postCallRecap({ ...calls, resolveModel: calls.recapModel }, call.id)).toBe(
+    ended?.recapMessageId as string,
+  );
 });
 
 test("the first agent out of voice time gets one line from the right hand, never two", async () => {
