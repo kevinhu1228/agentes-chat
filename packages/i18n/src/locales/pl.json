@@ -4870,6 +4870,11 @@
     "skill": {
       "created": "Zamieniono zdobytą wiedzę w umiejętność <b>{{name}}</b>",
       "created_asked": "Utworzono umiejętność <b>{{name}}</b>",
+      "created_personal": "Utworzono osobistą umiejętność <b>{{name}}</b>",
+      "created_team": "Utworzono umiejętność <b>{{name}}</b> dla zespołu",
+      "scope_changed": "Zmieniono dostęp do <b>{{name}}</b>",
+      "scope_changed_personal": "Ograniczono dostęp do <b>{{name}}</b> do samego autora",
+      "scope_changed_team": "Udostępniono zespołowi <b>{{name}}</b>",
       "updated": "Poprawiono umiejętność <b>{{name}}</b>"
     },
     "agent": {
@@ -5072,6 +5077,11 @@
       "skill": {
         "created": "Zamieniono zdobytą wiedzę w umiejętności {{refs}}",
         "created_asked": "Utworzono umiejętności {{refs}}",
+        "created_personal": "Utworzono osobiste umiejętności {{refs}}",
+        "created_team": "Utworzono umiejętności {{refs}} dla zespołu",
+        "scope_changed": "Zmieniono dostęp do {{refs}}",
+        "scope_changed_personal": "Ograniczono dostęp do {{refs}} do samego autora",
+        "scope_changed_team": "Udostępniono zespołowi {{refs}}",
         "updated": "Poprawiono umiejętności {{refs}}"
       },
       "pr": {
@@ -6115,6 +6125,12 @@
     }
   },
   "approval": {
+    "planAsk": {
+      "once": "Odpowiedz {{person}} raz",
+      "always": "Zawsze dla {{person}}",
+      "everyone": "Wszyscy",
+      "no": "Nie"
+    },
     "expiredChip": "Wygasło · {{when}}",
     "canceledChip": "Anulowano · {{when}}",
     "line": {
@@ -6146,6 +6162,8 @@
     "said": "<b>{{name}}:</b> „{{text}}”",
     "askPlain": "Potrzebuję twojej zgody, żeby kontynuować:",
     "askPlainOther": "Potrzebuję zgody, żeby kontynuować:",
+    "permissionLasts": "Agent zachowa ten dostęp, dopóki ktoś go nie cofnie.",
+    "connectorPermission": "Agent uzyska dostęp do wszystkich narzędzi tego konektora do czasu cofnięcia dostępu. Zasady zatwierdzania nadal obowiązują.",
     "seeDetails": "Zobacz szczegóły",
     "hideDetails": "Ukryj szczegóły",
     "trigger": {
@@ -6379,7 +6397,9 @@
         "pull_request_review_write": "Przejrzyj PR #{{number}} w {{repo}}",
         "actions_run_trigger": "Uruchom {{method}} w {{repo}}",
         "delete_repository": "Usuń repozytorium {{repo}}"
-      }
+      },
+      "answer_with_plan": "Odpowiedz {{person}} z planem należącym do {{owner}}",
+      "answer_with_plan_routine": "Uruchom rutynę „{{routine}}” dla {{person}} z planem należącym do {{owner}}"
     }
   },
   "home": {
@@ -7889,6 +7909,14 @@
       "done": "Gotowe",
       "hidden": "Uruchomienia widzą tylko administratorzy i {{owner}}.",
       "errors": {
+        "captcha_budget_mismatch": "Budżet CAPTCHA zmienił się nieoczekiwanie. Nie pobrano kolejnej opłaty. Próba wymaga przeglądu.",
+        "captcha_cancellation_unsupported": "Ten dostawca CAPTCHA nie może anulować trwającej pracy. Możesz przejąć przeglądarkę.",
+        "captcha_fallback_not_allowed": "Inny dostawca CAPTCHA nie może być użyty dla tej próby.",
+        "captcha_no_fallback": "Żaden dostawca CAPTCHA nie może już rozwiązać tego wyzwania. Przejmij przeglądarkę.",
+        "captcha_provider_unavailable": "Dostawca CAPTCHA jest niedostępny. Przejmij przeglądarkę lub spróbuj ponownie później.",
+        "captcha_reconciliation_required": "Opłata dostawcy CAPTCHA wymaga uzgodnienia przed kolejną próbą.",
+        "captcha_submission_in_flight": "Zgłoszenie do dostawcy CAPTCHA jest nadal sprawdzane. Zaczekaj na wynik zamiast rozpoczynać kolejne.",
+        "invalid_captcha_charge": "Dostawca CAPTCHA zwrócił nieprawidłową opłatę. Próby nie uznano za zaakceptowaną.",
         "budget_exceeded": "Skończył się miesięczny budżet.",
         "too_many_tool_calls": "Przekroczono limit narzędzi w jednym uruchomieniu.",
         "stuck": "Zatrzymano, bo się zawiesiło.",
@@ -10383,7 +10411,7 @@
         "secret": "Client Secret integracji",
         "secretPlaceholder": "Wklej Client Secret",
         "secretSaved": "Zapisano. Wklej nowy, żeby go zastąpić",
-        "save": "Zapisz",
+        "save": "Zapisz Client Secret",
         "saved": "Zapisano Client Secret."
       }
     },
@@ -10796,6 +10824,18 @@
         "webhook": "Webhook",
         "connector": "E-mail w MillionSend"
       },
+      "start": {
+        "schedule": "Zgodnie z harmonogramem",
+        "event": "Gdy wystąpi zdarzenie",
+        "email": "Gdy nadejdzie e-mail"
+      },
+      "example": {
+        "schedule": "Na przykład w każdy poniedziałek o 9:00.",
+        "event": "Na przykład gdy ktoś otworzy pull request w serwisie GitHub.",
+        "email": "Filtruj według folderu, nadawcy lub tematu.",
+        "connector": "Filtruj według odbiorcy, nadawcy lub tematu.",
+        "webhook": "Inna usługa wysyła dane na adres URL rutyny."
+      },
       "frequency": "Częstotliwość",
       "timezone": "Strefa czasowa",
       "event": "Zdarzenie",
@@ -11022,6 +11062,8 @@
       "stopTestBody": "Agent {{agent}} dalej wykonuje każde uruchomienie, z AI, i przez 30 dni nie tworzy nawyku.",
       "testStopped": "Test nawyku zatrzymany.",
       "allow": "Może stać się nawykiem",
+      "allowShort": "Pozwól, by {{name}} automatyzował powtarzalne zadania.",
+      "stopWhenOff": "Po wyłączeniu tej opcji nawyk ustanie, a każde wykonanie przejmie {{name}}.",
       "allowLine": "Gdy praca powtarza się w ten sam sposób, {{name}} może napisać kod automatyzujący rutynę."
     }
   },
@@ -12526,7 +12568,8 @@
       "others": "Osobiste umiejętności innych osób",
       "of": "Osobiste: {{name}}",
       "forWhom": "Dla kogo",
-      "teamLocked": "Umiejętności zespołu dodają tylko osoby zarządzające agentami."
+      "askScope": "Kto może zobaczyć umiejętność {{name}} i z niej korzystać?",
+      "teamLocked": "Tutaj tylko osoby zarządzające agentami mogą instalować umiejętności dla zespołu. Na czacie każdy może o nie poprosić."
     },
     "agentChange": "{{agent}}: zmiana {{when}}",
     "undoAgentChange": "Cofnij zmianę",
@@ -21318,7 +21361,8 @@
       "about": "O agentes.chat",
       "generalPersonal": "O tobie",
       "keysPersonal": "AI i aplikacje",
-      "membersPersonal": "Osoby"
+      "membersPersonal": "Osoby",
+      "captcha": "Odzyskiwanie wyzwań"
     },
     "advanced": "Zaawansowane",
     "tab": {
@@ -21353,7 +21397,8 @@
       "usagePersonal": "Ile AI używają twoi agenci, i twój plan.",
       "connectorsPersonal": "Twoje aplikacje i serwery MCP, połączone raz dla twoich agentów.",
       "membersPersonal": "Kto jest tu z tobą.",
-      "rolesPersonal": "Co może robić każda osoba tutaj. Właściciel może wszystko."
+      "rolesPersonal": "Co może robić każda osoba tutaj. Właściciel może wszystko.",
+      "captcha": "Automatyczne odzyskiwanie weryfikacji przeglądarki w witrynach HTTPS, miesięczny limit i udostępniane dane."
     },
     "about": {
       "basedOn": "Oparte na <site>agentes.chat</site> od AGENTESCHAT, LLC",
@@ -21698,6 +21743,11 @@
         "jev": "Agenci wysyłają naklejki sami tylko z Jev.",
         "jevLink": "Skonfiguruj Jev"
       }
+    },
+    "captcha": {
+      "enabled": "Automatyczne rozwiązywanie CAPTCHA",
+      "disclosureText": "Próby mogą udostępniać adres URL strony, publiczny klucz weryfikacji witryny i działanie weryfikacyjne. W razie potrzeby udostępniany jest także user agent zwrócony przez dostawcę. Dane logowania i odpowiedzi dostawcy nigdy nie są tu widoczne.",
+      "saveFailed": "Nie udało się zapisać automatycznej weryfikacji. Spróbuj ponownie."
     }
   },
   "personalMode": {
@@ -23313,7 +23363,11 @@
     },
     "create_skill": {
       "label": "Utwórz umiejętność",
-      "description": "Na prośbę osoby zamienia to, co zrobił, we własną umiejętność. Widać ją w Umiejętnościach, z Cofnij."
+      "description": "Tworzy umiejętność dla osoby, która o nią prosi, lub dla całego zespołu."
+    },
+    "change_skill_scope": {
+      "label": "Zmień widoczność umiejętności",
+      "description": "Na prośbę autora zmienia umiejętność osobistą w zespołową lub odwrotnie."
     },
     "schedule_reminder": {
       "label": "Utwórz przypomnienie",
@@ -23554,6 +23608,10 @@
     "browser_profile": {
       "label": "Zmień profil przeglądarki",
       "description": "Przełącza między własną przeglądarką agenta a współdzielonymi profilami, których może używać."
+    },
+    "browser_solve": {
+      "label": "Automatyczna weryfikacja",
+      "description": "Sprawdza odpowiedź na stronie docelowej. Rozwiązane CAPTCHA od dostawcy nie oznacza akceptacji."
     },
     "desktop_ask_person": {
       "label": "Poproś o pomoc na pulpicie",
@@ -23975,8 +24033,12 @@
         "browser_ask_person": "Poproszono o pomoc",
         "browser_close": "Zamknięto przeglądarkę",
         "browser_profile": "Przełączono na profil {{detail}}",
-        "other": "Użyto przeglądarki"
-      }
+        "other": "Użyto przeglądarki",
+        "browser_solve": "Automatyczna weryfikacja"
+      },
+      "captchaPending": "Automatyczna weryfikacja w toku",
+      "captchaCancelFailed": "Nie udało się anulować automatycznej weryfikacji.",
+      "captchaCancelRefused": "Dostawca nie anulował tej próby. Możesz przejąć przeglądarkę."
     }
   },
   "standing": {

@@ -61,6 +61,7 @@ import { type Agent, getAgentCached } from "./agents";
 import { agentsDmReads, readerOfRun } from "./agents-dm-reads";
 import { reachFamily } from "./agents-reach";
 import { planKeyFallbackOn } from "./ai-accounts/fallback";
+import { insertPlanAsk } from "./ai-accounts/plan-ask";
 import { runAsker } from "./ai-accounts/reply";
 import { type AgentAi, agentAiState, noAiReasonOf, ownNotSignedIn } from "./ai-status";
 import { heldBehind, markNotRun, notRunAfter, notRunText, wakeLine } from "./approval-order";
@@ -262,9 +263,9 @@ import {
   heldReplyRead,
   type LearnSignal,
   localPathsCited,
+  readReturns,
   repeatedCalls,
   reportRunFailure,
-  returnIsPause,
   shownNudge,
   type TurnEndDecision,
   toolsNamed,
@@ -3660,7 +3661,7 @@ async function executeRunInner(
         result =
           question?.status === "canceled" && mootText
             ? { isError: false, content: mootText }
-            : { isError: false, ...questionResult(question) };
+            : { isError: false, ...questionResult(question, call.name) };
         await addRunStep(db, run, "tool_result", {
           toolUseId: call.toolUseId,
           name: call.name,
@@ -4565,6 +4566,37 @@ async function executeRunInner(
     await finished("waiting_input");
   };
 
+  /**
+   * Its plan doesn't answer the person behind it and nothing else could think for them: the plan's owner gets a card
+   * (`insertPlanAsk`) where that person asked, and the run waits on it. False: nothing was asked.
+   */
+  const askPlanOwner = async (): Promise<boolean> => {
+    const accountId = plan.account?.id;
+    const asker = accountId ? await runAsker(db, agent, run) : null;
+    if (!accountId || !asker) return false;
+    await deferred;
+    const t = transcript as Transcript;
+    const pause = await db.transaction(async (tx) => {
+      const ask = await insertPlanAsk(tx, run, agent, accountId, asker);
+      if (!ask) return null;
+      const posted = await postPauseCards(tx, run, { approvals: [ask], questions: [], secretRequestIds: [] });
+      t.postedCount += posted.messages.length;
+      await saveTranscript(tx, t);
+      if (!(await transitionRun(tx, run.id, "running", "waiting_approval")))
+        throw new PermanentJobError("run changed state while executing");
+      // A wake its plan's reset would have sent (it waited on a limit before): the decision wakes it now.
+      await tx
+        .delete(outbox)
+        .where(and(jobsOfRun(run.id), eq(outbox.status, "pending"), sql`${outbox.payload} ? 'wait'`));
+      return posted;
+    });
+    if (!pause) return false;
+    await publishPauseCards(deps, run, pause);
+    await publishChannelEvent(deps.pubsub, event("waiting_approval"));
+    await finished("waiting_approval");
+    return true;
+  };
+
   /** What this run already ran, as a dropped turn's resume names it: a fresh session must not repeat it. */
   const doneInRun = async () => [
     ...(await executedSince(db, run.id, 0, [])).map((c) => c.label),
@@ -4947,23 +4979,24 @@ async function executeRunInner(
       standInUsed = rightHandKey;
       return "fallback";
     }
-    // "Atender todos" keeps the person who asked out of the plan: nothing they wait for would change it. Back from its
-    // plan's limit (its agent switched to this account meanwhile), the order's accounts that answer them take it, and
-    // with all of those at their limit it waits for the first to reset again.
+    // "Atender todos" keeps the person who asked out of the plan (ADR 0059, amended 2026-12-16). The order's accounts
+    // that answer them take it first, their own plan there among them (lent, so never into its paid usage); back from
+    // its plan's limit with all of those at their limit, it waits for the first to reset again. With none, the plan's
+    // owner is asked to let it answer them (`insertPlanAsk`), and the run waits on that card; asked already and
+    // refused, expired or withdrawn, it fails as before.
     if (u.code === "plan_not_shared" && !isRightHand(agent)) {
-      if (waitedOn === "plan_limit") {
-        const other = await moveToNextAccount("not_shared");
-        if (other?.plan) return "moved";
-        if (other && other.chain > 0) {
-          await waitForUsage({
-            code: "plan_limit",
-            message: u.message,
-            ...(other.resetsAt ? { resetsAt: other.resetsAt } : {}),
-            ...(other.chain > 1 ? { chain: other.chain } : {}),
-          });
-          return "waited";
-        }
+      const other = await moveToNextAccount("not_shared");
+      if (other?.plan) return "moved";
+      if (waitedOn === "plan_limit" && other && other.chain > 0) {
+        await waitForUsage({
+          code: "plan_limit",
+          message: u.message,
+          ...(other.resetsAt ? { resetsAt: other.resetsAt } : {}),
+          ...(other.chain > 1 ? { chain: other.chain } : {}),
+        });
+        return "waited";
       }
+      if (await askPlanOwner()) return "waited";
       await fail(PLAN_NOT_SHARED, { code: u.code, detail: u.message });
       return "failed";
     }
@@ -7878,6 +7911,7 @@ async function executeRunInner(
         state,
         kind: betweenAgents ? "agents_dm" : "conversation",
         relayed,
+        waitsForChoice: t.artifacts?.some((a) => a.waitsForChoice === true),
         openRequest,
         namedTools,
         localPaths,
@@ -7895,17 +7929,20 @@ async function executeRunInner(
           (plan.missionId ? await missionAsksPerson(db, plan.missionId) : false) ||
           wakesLater(db, run, (t as { detachedWaits?: { waitId: string }[] }).detachedWaits),
         returns: () => runReturns(db, run),
-        isPause: checker
-          ? async (returns) =>
-              returnIsPause(checker, {
+        readReturns: checker
+          ? async (returns) => {
+              const [gathered, recent] = await Promise.all([judging.gather(), recentMessages()]);
+              return readReturns(checker, {
                 orgId: run.orgId,
                 agentId: run.agentId,
                 runId: run.id,
                 request,
                 reply: judged,
                 returns,
-                tried: (await judging.gather()).tried,
-              })
+                tried: gathered.tried,
+                recent,
+              });
+            }
           : null,
         comesBack: () => comesBackHere(db, run),
         prepare: () => void judging.gather().catch(() => {}),
@@ -7986,6 +8023,7 @@ async function executeRunInner(
         tool_names: "tool_names",
         local_paths: "local_paths",
         pause: "pause",
+        meanwhile: "meanwhile",
       }[decision.rule];
       const { nudge: _, ...recorded } = { ...decision, count: t.continuation.count };
       later(() =>
@@ -9153,7 +9191,7 @@ function takeMemoryUpdates(t: Transcript): Record<string, unknown> | undefined {
   if (textOnly) meta.filesTextOnly = true;
   if (toolOff) meta.toolOff = toolOff;
   if (updates.length > 0) meta.memoryUpdates = updates;
-  if (files.length > 0) meta.artifacts = files;
+  if (files.length > 0) meta.artifacts = files.map(({ waitsForChoice: _, ...file }) => file);
   if (link) meta.missionLink = link;
   if (suggestion) meta.codeSuggestion = suggestion;
   if (consulted.length > 0) meta.consulted = consulted;

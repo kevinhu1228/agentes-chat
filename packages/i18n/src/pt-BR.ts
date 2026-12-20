@@ -4956,6 +4956,11 @@ export const ptBR = {
     skill: {
       created: "Transformei o que aprendi na skill <b>{{name}}</b>",
       created_asked: "Criei a skill <b>{{name}}</b>",
+      created_personal: "Criei a skill pessoal <b>{{name}}</b>",
+      created_team: "Criei a skill <b>{{name}}</b> para o time",
+      scope_changed: "Mudei quem pode usar <b>{{name}}</b>",
+      scope_changed_personal: "Deixei <b>{{name}}</b> só para quem criou",
+      scope_changed_team: "Compartilhei <b>{{name}}</b> com o time",
       updated: "Corrigi a skill <b>{{name}}</b>",
     },
     agent: {
@@ -5165,6 +5170,11 @@ export const ptBR = {
       skill: {
         created: "Transformei o que aprendi nas skills {{refs}}",
         created_asked: "Criei as skills {{refs}}",
+        created_personal: "Criei as skills pessoais {{refs}}",
+        created_team: "Criei as skills {{refs}} para o time",
+        scope_changed: "Mudei quem pode usar {{refs}}",
+        scope_changed_personal: "Deixei {{refs}} só para quem criou",
+        scope_changed_team: "Compartilhei {{refs}} com o time",
         updated: "Corrigi as skills {{refs}}",
       },
       pr: {
@@ -6199,6 +6209,13 @@ export const ptBR = {
     },
   },
   approval: {
+    /** A plan ask's buttons, for the plan's owner or an admin: `person` (first name) is whom it would answer. */
+    planAsk: {
+      once: "Responder {{person}} uma vez",
+      always: "Sempre para {{person}}",
+      everyone: "Todos",
+      no: "Não",
+    },
     expiredChip: "Expirou · {{when}}",
     canceledChip: "Cancelado · {{when}}",
     /** After an approved request's outcome on a shared card: it runs in the order asked. */
@@ -6232,6 +6249,9 @@ export const ptBR = {
     /** A request in the conversation, as the agent asking (ApprovalAsk). */
     askPlain: "Preciso do seu ok para seguir:",
     askPlainOther: "Preciso de um ok para seguir:",
+    permissionLasts: "O acesso fica ativo até ser revogado.",
+    connectorPermission:
+      "O acesso inclui todas as ferramentas deste conector e vale até ser revogado. As regras de aprovação continuam valendo.",
     seeDetails: "Ver detalhes",
     hideDetails: "Ocultar detalhes",
     /** The message the request's run answers, quoted in its details with who wrote it and when (ApprovalTriggerQuote). */
@@ -6424,7 +6444,7 @@ export const ptBR = {
       upload_file: "Enviar {{path}} para o Drive",
       run_skill_script: "Usar a skill {{skill}}",
       post_message: "Postar em #{{channel}}",
-      request_permission: "Ligar: {{permission}}",
+      request_permission: "Liberar acesso · {{permission}}",
       delete_branches_one: "Apagar {{count}} branch em {{repo}}",
       delete_branches_other: "Apagar {{count}} branches em {{repo}}",
       delete_files_one: "Mover {{count}} arquivo para a lixeira do Drive",
@@ -6446,6 +6466,10 @@ export const ptBR = {
       },
       deleteNamed: "Apagar {{target}}",
       vault_make_password: "Criar uma senha",
+      /** A plan ask (`answer_with_plan`): the agent's plan doesn't answer `person` yet; `owner`: the plan's owner. */
+      answer_with_plan: "Responder {{person}} com o plano de {{owner}}",
+      /** The same ask for a routine's run (`origin` names it): `person` is its creator. */
+      answer_with_plan_routine: "Rodar a rotina «{{routine}}» para {{person}} com o plano de {{owner}}",
       pg_query: "Consultar {{target}}",
       request_approval: {
         merge: "Fazer merge de {{target}}",
@@ -8003,6 +8027,20 @@ export const ptBR = {
         provider_said: "A resposta de {{provider}}: {{detail}}",
         canceled: "Alguém parou a tarefa.",
         interrupted: "Interrompida porque o servidor reiniciou.",
+        captcha_budget_mismatch:
+          "A franquia de CAPTCHA mudou inesperadamente. Nenhuma nova cobrança foi feita. A tentativa precisa de revisão.",
+        captcha_cancellation_unsupported:
+          "Este provedor de CAPTCHA não consegue cancelar o trabalho em andamento. Você pode assumir o navegador.",
+        captcha_fallback_not_allowed: "O outro provedor de CAPTCHA não pode ser usado nesta tentativa.",
+        captcha_no_fallback: "Não resta nenhum provedor de CAPTCHA para este desafio. Assuma o navegador.",
+        captcha_provider_unavailable:
+          "O provedor de CAPTCHA está indisponível. Assuma o navegador ou tente de novo mais tarde.",
+        captcha_reconciliation_required:
+          "A cobrança do provedor de CAPTCHA precisa ser reconciliada antes de outra tentativa.",
+        captcha_submission_in_flight:
+          "O envio ao provedor de CAPTCHA ainda está sendo verificado. Espere o resultado em vez de iniciar outro.",
+        invalid_captcha_charge:
+          "O provedor de CAPTCHA devolveu uma cobrança inválida. A tentativa não foi considerada aceita.",
         missing_credential: "Falta uma chave {{provider}} no workspace.",
         credential_revoked: "A chave deste agente foi revogada.",
         credential_unreadable:
@@ -10470,7 +10508,7 @@ export const ptBR = {
         secret: "Client Secret da integração",
         secretPlaceholder: "Cole o Client Secret",
         secretSaved: "Salvo. Cole outro para trocar",
-        save: "Salvar",
+        save: "Salvar Client Secret",
         saved: "Client Secret salvo.",
       },
     },
@@ -10870,6 +10908,18 @@ export const ptBR = {
         webhook: "Webhook",
         connector: "Email no MillionSend",
       },
+      start: {
+        schedule: "Em um horário definido",
+        event: "Quando um evento acontecer",
+        email: "Quando chegar um email",
+      },
+      example: {
+        schedule: "Por exemplo, toda segunda às 9h.",
+        event: "Por exemplo, quando alguém abrir um PR no GitHub.",
+        email: "Filtre por pasta, remetente ou assunto.",
+        connector: "Filtre por destinatário, remetente ou assunto.",
+        webhook: "Outro serviço envia dados para a URL da rotina.",
+      },
       frequency: "Frequência",
       timezone: "Fuso horário",
       event: "Evento",
@@ -11093,6 +11143,8 @@ export const ptBR = {
       stopTestBody: "{{agent}} continua fazendo todas as execuções, com IA, e não cria hábito por 30 dias.",
       testStopped: "Teste do hábito parado.",
       allow: "Pode virar hábito",
+      allowShort: "Deixe {{name}} automatizar tarefas repetitivas.",
+      stopWhenOff: "Se desligar, o hábito para e {{name}} assume todas as execuções.",
       allowLine:
         "Quando o trabalho se repete do mesmo jeito, {{name}} pode escrever um código para automatizar a rotina.",
     },
@@ -12365,7 +12417,9 @@ export const ptBR = {
       others: "Pessoais de outras pessoas",
       of: "Pessoal de {{name}}",
       forWhom: "Para quem",
-      teamLocked: "Só quem gerencia agentes adiciona skills da equipe.",
+      askScope: "Quem pode ver e usar a skill {{name}}?",
+      teamLocked:
+        "Só quem gerencia agentes pode instalar skills para o time aqui. Pelo chat, qualquer pessoa pode pedir uma skill para o time.",
     },
     agentChange: "{{agent}} mudou {{when}}",
     undoAgentChange: "Desfazer mudança",
@@ -20908,6 +20962,7 @@ export const ptBR = {
       access: "Agentes e acesso",
       connectors: "Aplicativos",
       skills: "Skills",
+      captcha: "Recuperação de desafios",
       storage: "Armazenamento",
       computers: "Computadores",
       devices: "Dispositivos",
@@ -20925,6 +20980,12 @@ export const ptBR = {
       keysPersonal: "IA e apps",
       membersPersonal: "Pessoas",
     },
+    captcha: {
+      enabled: "Resolução automática de CAPTCHA",
+      disclosureText:
+        "As tentativas podem compartilhar a URL da página, a chave pública de verificação do site e a ação de verificação. Quando necessário, também compartilham o user agent retornado pelo provedor. Credenciais e respostas do provedor nunca aparecem aqui.",
+      saveFailed: "Não deu para salvar a verificação automática. Tente de novo.",
+    },
     advanced: "Avançado",
     tab: { account: "Perfil" },
     sectionText: {
@@ -20941,6 +21002,8 @@ export const ptBR = {
       access: "O que cada agente pode usar: um nível por app.",
       connectors: "Apps e servidores MCP, conectados para a equipe ou só para você.",
       skills: "Instruções que os agentes abrem quando precisam.",
+      captcha:
+        "Recuperação automática de verificações no navegador em sites HTTPS, sua franquia e os dados compartilhados.",
       storage: "Onde ficam os arquivos do workspace.",
       usage: "As contas de IA do workspace, e quanto cada pessoa e agente usa.",
       audit: "O que os agentes fizeram fora da conversa e o que as pessoas mudaram.",
@@ -23057,7 +23120,11 @@ export const ptBR = {
     },
     create_skill: {
       label: "Criar skill",
-      description: "Transforma o que fez numa skill própria quando uma pessoa pede. Aparece em Skills, com Desfazer.",
+      description: "Cria uma skill pessoal ou para todo o time, conforme o pedido.",
+    },
+    change_skill_scope: {
+      label: "Mudar quem pode usar a skill",
+      description: "Move uma skill entre pessoal e do time a pedido de quem a criou.",
     },
     schedule_reminder: {
       label: "Criar lembrete",
@@ -23294,6 +23361,10 @@ export const ptBR = {
     browser_ask_person: {
       label: "Pedir ajuda no navegador",
       description: "Pede para uma pessoa fazer algo na página (como entrar numa conta) e espera ela terminar.",
+    },
+    browser_solve: {
+      label: "Resolver CAPTCHA",
+      description: "Pede ao provedor configurado do workspace para resolver o CAPTCHA atual e lê a página de novo.",
     },
     browser_close: {
       label: "Fechar o navegador",
@@ -23704,6 +23775,9 @@ export const ptBR = {
       title: "No navegador",
       live: "Ao vivo",
       takeover: "Assumir",
+      captchaPending: "Verificação automática em andamento",
+      captchaCancelFailed: "Não deu para cancelar a verificação automática.",
+      captchaCancelRefused: "O provedor não cancelou esta tentativa. Você pode assumir o navegador.",
       stop: "Parar",
       stopAsk: "Parar o {{name}}?",
       stopAsk_female: "Parar a {{name}}?",
@@ -23731,6 +23805,7 @@ export const ptBR = {
         browser_make_password: "Criou uma senha",
         browser_wait: "Esperou a página",
         browser_screenshot: "Tirou um print",
+        browser_solve: "Verificação automática",
         browser_ask_person: "Pediu ajuda",
         browser_close: "Fechou o navegador",
         browser_profile: "Trocou para o perfil {{detail}}",

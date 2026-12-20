@@ -4371,6 +4371,11 @@
     "skill": {
       "created": "Mengubah yang aku pelajari menjadi skill <b>{{name}}</b>",
       "created_asked": "Membuat skill <b>{{name}}</b>",
+      "created_personal": "Membuat skill pribadi <b>{{name}}</b>",
+      "created_team": "Membuat skill <b>{{name}}</b> untuk tim",
+      "scope_changed": "Mengubah siapa yang bisa memakai <b>{{name}}</b>",
+      "scope_changed_personal": "Membatasi <b>{{name}}</b> hanya untuk pembuatnya",
+      "scope_changed_team": "Membagikan <b>{{name}}</b> ke tim",
       "updated": "Memperbaiki skill <b>{{name}}</b>"
     },
     "agent": {
@@ -4570,6 +4575,11 @@
       "skill": {
         "created": "Mengubah yang aku pelajari menjadi skill {{refs}}",
         "created_asked": "Membuat skill {{refs}}",
+        "created_personal": "Membuat skill pribadi {{refs}}",
+        "created_team": "Membuat skill {{refs}} untuk tim",
+        "scope_changed": "Mengubah siapa yang bisa memakai {{refs}}",
+        "scope_changed_personal": "Membatasi {{refs}} hanya untuk pembuatnya",
+        "scope_changed_team": "Membagikan {{refs}} ke tim",
         "updated": "Memperbaiki skill {{refs}}"
       },
       "pr": {
@@ -5514,6 +5524,12 @@
     }
   },
   "approval": {
+    "planAsk": {
+      "once": "Jawab {{person}} sekali",
+      "always": "Selalu untuk {{person}}",
+      "everyone": "Semua orang",
+      "no": "Tidak"
+    },
     "expiredChip": "Kedaluwarsa · {{when}}",
     "canceledChip": "Dibatalkan · {{when}}",
     "line": {
@@ -5542,6 +5558,8 @@
     "said": "<b>{{name}}:</b> “{{text}}”",
     "askPlain": "Aku perlu persetujuanmu untuk lanjut:",
     "askPlainOther": "Aku perlu persetujuan untuk lanjut:",
+    "permissionLasts": "Agen tetap memiliki akses ini sampai ada yang mencabutnya.",
+    "connectorPermission": "Agen dapat menggunakan semua alat di konektor ini sampai aksesnya dicabut. Aturan persetujuan tetap berlaku.",
     "seeDetails": "Lihat detail",
     "hideDetails": "Sembunyikan detail",
     "trigger": {
@@ -5744,7 +5762,9 @@
         "pull_request_review_write": "Tinjau PR #{{number}} di {{repo}}",
         "actions_run_trigger": "Jalankan {{method}} di {{repo}}",
         "delete_repository": "Hapus repositori {{repo}}"
-      }
+      },
+      "answer_with_plan": "Menjawab {{person}} dengan paket milik {{owner}}",
+      "answer_with_plan_routine": "Menjalankan rutinitas “{{routine}}” untuk {{person}} dengan paket milik {{owner}}"
     }
   },
   "home": {
@@ -7043,6 +7063,14 @@
       "done": "Selesai",
       "hidden": "Hanya admin dan {{owner}} yang melihat proses.",
       "errors": {
+        "captcha_budget_mismatch": "Anggaran CAPTCHA berubah secara tak terduga. Tidak ada biaya lebih lanjut. Percobaan ini perlu ditinjau.",
+        "captcha_cancellation_unsupported": "Penyedia CAPTCHA ini tidak dapat membatalkan pekerjaan yang sedang berjalan. Kamu dapat mengambil alih browser.",
+        "captcha_fallback_not_allowed": "Penyedia CAPTCHA lain tidak dapat digunakan untuk percobaan ini.",
+        "captcha_no_fallback": "Tidak ada penyedia CAPTCHA yang dapat menyelesaikan tantangan ini. Ambil alih browser.",
+        "captcha_provider_unavailable": "Penyedia CAPTCHA tidak tersedia. Ambil alih browser atau coba lagi nanti.",
+        "captcha_reconciliation_required": "Biaya penyedia CAPTCHA harus direkonsiliasi sebelum percobaan lain.",
+        "captcha_submission_in_flight": "Pengiriman ke penyedia CAPTCHA masih diperiksa. Tunggu hasilnya daripada memulai pengiriman lain.",
+        "invalid_captcha_charge": "Penyedia CAPTCHA mengembalikan biaya yang tidak valid. Percobaan ini tidak dianggap diterima.",
         "budget_exceeded": "Anggaran bulanan sudah habis.",
         "too_many_tool_calls": "Melewati batas alat untuk satu proses.",
         "stuck": "Berhenti karena macet.",
@@ -9391,7 +9419,7 @@
         "secret": "Client Secret integrasi",
         "secretPlaceholder": "Tempel Client Secret",
         "secretSaved": "Tersimpan. Tempel yang baru untuk menggantinya",
-        "save": "Simpan",
+        "save": "Simpan Client Secret",
         "saved": "Client Secret disimpan."
       }
     },
@@ -9791,6 +9819,18 @@
         "webhook": "Webhook",
         "connector": "Email MillionSend"
       },
+      "start": {
+        "schedule": "Sesuai jadwal",
+        "event": "Saat peristiwa terjadi",
+        "email": "Saat email masuk"
+      },
+      "example": {
+        "schedule": "Misalnya, setiap Senin pukul 09.00.",
+        "event": "Misalnya, saat seseorang membuka pull request di GitHub.",
+        "email": "Filter berdasarkan folder, pengirim, atau subjek.",
+        "connector": "Filter berdasarkan penerima, pengirim, atau subjek.",
+        "webhook": "Layanan lain mengirim data ke URL rutinitas."
+      },
       "frequency": "Frekuensi",
       "timezone": "Zona waktu",
       "event": "Peristiwa",
@@ -9999,6 +10039,8 @@
       "stopTestBody": "{{agent}} tetap mengerjakan setiap jalannya, dengan AI, dan tidak membuat kebiasaan selama 30 hari.",
       "testStopped": "Pengujian kebiasaan dihentikan.",
       "allow": "Bisa menjadi kebiasaan",
+      "allowShort": "Izinkan {{name}} mengotomatiskan tugas berulang.",
+      "stopWhenOff": "Jika dinonaktifkan, kebiasaan berhenti dan {{name}} mengambil alih setiap eksekusi.",
       "allowLine": "Saat pekerjaan berulang dengan cara yang sama, {{name}} bisa menulis kode untuk mengotomatiskan rutinitas."
     }
   },
@@ -11245,7 +11287,8 @@
       "others": "Skill pribadi orang lain",
       "of": "Pribadi milik {{name}}",
       "forWhom": "Untuk siapa",
-      "teamLocked": "Hanya orang yang mengelola agen yang menambahkan skill tim."
+      "askScope": "Siapa yang boleh melihat dan memakai skill {{name}}?",
+      "teamLocked": "Di sini hanya pengelola agen yang bisa memasang skill untuk tim. Di chat, siapa pun bisa meminta skill untuk tim."
     },
     "agentChange": "{{agent}} mengubahnya {{when}}",
     "undoAgentChange": "Urungkan perubahan",
@@ -19426,7 +19469,8 @@
       "about": "Tentang agentes.chat",
       "generalPersonal": "Tentang kamu",
       "keysPersonal": "AI dan aplikasi",
-      "membersPersonal": "Orang"
+      "membersPersonal": "Orang",
+      "captcha": "Pemulihan tantangan"
     },
     "advanced": "Lanjutan",
     "tab": {
@@ -19461,7 +19505,8 @@
       "usagePersonal": "Seberapa banyak AI yang dipakai agen-agenmu, dan paketmu.",
       "connectorsPersonal": "Aplikasi dan server MCP-mu, dihubungkan sekali untuk agen-agenmu.",
       "membersPersonal": "Siapa yang ada di sini bersamamu.",
-      "rolesPersonal": "Apa yang bisa dilakukan setiap orang di sini. Pemilik bisa melakukan semuanya."
+      "rolesPersonal": "Apa yang bisa dilakukan setiap orang di sini. Pemilik bisa melakukan semuanya.",
+      "captcha": "Pemulihan otomatis verifikasi browser di situs HTTPS, jatah, dan data yang dibagikan."
     },
     "about": {
       "basedOn": "Berdasarkan <site>agentes.chat</site> oleh AGENTESCHAT, LLC",
@@ -19785,6 +19830,11 @@
         "jev": "Agen mengirim stiker sendiri hanya dengan Jev.",
         "jevLink": "Siapkan Jev"
       }
+    },
+    "captcha": {
+      "enabled": "Penyelesaian CAPTCHA otomatis",
+      "disclosureText": "Percobaan dapat membagikan URL halaman, kunci verifikasi publik situs, dan tindakan verifikasi. Jika diperlukan, user agent yang dikembalikan penyedia juga dibagikan. Kredensial dan respons penyedia tidak pernah muncul di sini.",
+      "saveFailed": "Verifikasi otomatis tidak dapat disimpan. Coba lagi."
     }
   },
   "personalMode": {
@@ -21312,7 +21362,11 @@
     },
     "create_skill": {
       "label": "Buat skill",
-      "description": "Mengubah yang dikerjakannya menjadi skill miliknya saat seseorang meminta. Muncul di Skill, dengan Urungkan."
+      "description": "Membuat skill untuk orang yang meminta atau seluruh tim."
+    },
+    "change_skill_scope": {
+      "label": "Ubah visibilitas skill",
+      "description": "Mengubah skill pribadi menjadi skill tim atau sebaliknya atas permintaan pembuatnya."
     },
     "schedule_reminder": {
       "label": "Buat pengingat",
@@ -21553,6 +21607,10 @@
     "browser_profile": {
       "label": "Ganti profil browser",
       "description": "Beralih antara browser milik agen sendiri dan profil bersama yang boleh dipakainya."
+    },
+    "browser_solve": {
+      "label": "Verifikasi otomatis",
+      "description": "Memeriksa jawaban di halaman tujuan. CAPTCHA yang diselesaikan penyedia bukan berarti diterima."
     },
     "desktop_ask_person": {
       "label": "Minta bantuan di desktop",
@@ -21916,8 +21974,12 @@
         "browser_ask_person": "Meminta bantuan",
         "browser_close": "Menutup browser",
         "browser_profile": "Beralih ke profil {{detail}}",
-        "other": "Memakai browser"
-      }
+        "other": "Memakai browser",
+        "browser_solve": "Verifikasi otomatis"
+      },
+      "captchaPending": "Verifikasi otomatis sedang berlangsung",
+      "captchaCancelFailed": "Verifikasi otomatis tidak dapat dibatalkan.",
+      "captchaCancelRefused": "Penyedia tidak membatalkan percobaan ini. Anda dapat mengambil alih browser."
     }
   },
   "standing": {

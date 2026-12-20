@@ -11055,6 +11055,21 @@
   "agentActions.skill.created_asked": {
     "value": "Created the skill <b>{{name}}</b>"
   },
+  "agentActions.skill.created_personal": {
+    "value": "Created the personal skill <b>{{name}}</b>"
+  },
+  "agentActions.skill.created_team": {
+    "value": "Created the team skill <b>{{name}}</b>"
+  },
+  "agentActions.skill.scope_changed": {
+    "value": "Changed who can use <b>{{name}}</b>"
+  },
+  "agentActions.skill.scope_changed_personal": {
+    "value": "Made <b>{{name}}</b> personal"
+  },
+  "agentActions.skill.scope_changed_team": {
+    "value": "Shared <b>{{name}}</b> with the team"
+  },
   "agentActions.skill.updated": {
     "value": "Fixed the skill <b>{{name}}</b>"
   },
@@ -11585,6 +11600,21 @@
   },
   "agentActions.several.skill.created_asked": {
     "value": "Created the skills {{refs}}"
+  },
+  "agentActions.several.skill.created_personal": {
+    "value": "Created the personal skills {{refs}}"
+  },
+  "agentActions.several.skill.created_team": {
+    "value": "Created the team skills {{refs}}"
+  },
+  "agentActions.several.skill.scope_changed": {
+    "value": "Changed who can use {{refs}}"
+  },
+  "agentActions.several.skill.scope_changed_personal": {
+    "value": "Made {{refs}} personal"
+  },
+  "agentActions.several.skill.scope_changed_team": {
+    "value": "Shared {{refs}} with the team"
   },
   "agentActions.several.skill.updated": {
     "value": "Fixed the skills {{refs}}"
@@ -14000,6 +14030,18 @@
   "ask.bar.see": {
     "value": "See"
   },
+  "approval.planAsk.once": {
+    "value": "Answer {{person}} once"
+  },
+  "approval.planAsk.always": {
+    "value": "Always for {{person}}"
+  },
+  "approval.planAsk.everyone": {
+    "value": "Everyone"
+  },
+  "approval.planAsk.no": {
+    "value": "No"
+  },
   "approval.expiredChip": {
     "value": "Expired · {{when}}"
   },
@@ -14056,6 +14098,12 @@
   },
   "approval.askPlainOther": {
     "value": "I need an OK to go on:"
+  },
+  "approval.permissionLasts": {
+    "value": "The agent keeps this access until someone revokes it."
+  },
+  "approval.connectorPermission": {
+    "value": "The agent gets access to every tool on this connector until someone revokes access. Approval rules still apply."
   },
   "approval.seeDetails": {
     "value": "See details"
@@ -14536,6 +14584,12 @@
   },
   "approval.titles.vault_make_password": {
     "value": "Make a password"
+  },
+  "approval.titles.answer_with_plan": {
+    "value": "Answer {{person}} with {{owner}}'s plan"
+  },
+  "approval.titles.answer_with_plan_routine": {
+    "value": "Run the routine “{{routine}}” for {{person}} with {{owner}}'s plan"
   },
   "approval.titles.pg_query": {
     "value": "Query {{target}}"
@@ -23599,7 +23653,7 @@
     "value": "Saved. Paste a new one to replace it"
   },
   "routines.setup.sentry.save": {
-    "value": "Save"
+    "value": "Save Client Secret"
   },
   "routines.setup.sentry.saved": {
     "value": "Client Secret saved."
@@ -24486,6 +24540,30 @@
   "routines.form.kind.connector": {
     "value": "MillionSend email"
   },
+  "routines.form.start.schedule": {
+    "value": "On a schedule"
+  },
+  "routines.form.start.event": {
+    "value": "When an event happens"
+  },
+  "routines.form.start.email": {
+    "value": "When an email arrives"
+  },
+  "routines.form.example.schedule": {
+    "value": "For example, every Monday at 9 AM."
+  },
+  "routines.form.example.event": {
+    "value": "For example, when someone opens a pull request on GitHub."
+  },
+  "routines.form.example.email": {
+    "value": "Filter by folder, sender or subject."
+  },
+  "routines.form.example.connector": {
+    "value": "Filter by recipient, sender or subject."
+  },
+  "routines.form.example.webhook": {
+    "value": "Another service sends data to the routine’s URL."
+  },
   "routines.form.frequency": {
     "value": "Frequency"
   },
@@ -25041,6 +25119,12 @@
   },
   "routines.script.allow": {
     "value": "Can become a habit"
+  },
+  "routines.script.allowShort": {
+    "value": "Let {{name}} automate repetitive tasks."
+  },
+  "routines.script.stopWhenOff": {
+    "value": "Turning this off stops the habit. {{name}} takes over every run."
   },
   "routines.script.allowLine": {
     "value": "When the work repeats the same way, {{name}} can write code to automate the routine."
@@ -28367,8 +28451,11 @@
   "skills.personal.forWhom": {
     "value": "Who it's for"
   },
+  "skills.personal.askScope": {
+    "value": "Who should be able to see and use the skill {{name}}?"
+  },
   "skills.personal.teamLocked": {
-    "value": "Only people who manage agents add team skills."
+    "value": "Only people who manage agents can install skills for the team here. Anyone can ask an agent to create a team skill in chat."
   },
   "skills.agentChange": {
     "value": "{{agent}} changed it {{when}}"
@@ -53659,7 +53746,13 @@
     "value": "Create skill"
   },
   "builtinTools.create_skill.description": {
-    "value": "Turns what it did into a skill of its own when a person asks. Shows in Skills, with Undo."
+    "value": "Creates a skill for the person who asked or for the whole team."
+  },
+  "builtinTools.change_skill_scope.label": {
+    "value": "Change skill visibility"
+  },
+  "builtinTools.change_skill_scope.description": {
+    "value": "Moves a skill between personal and team at its author's request."
   },
   "builtinTools.schedule_reminder.label": {
     "value": "Create reminder"

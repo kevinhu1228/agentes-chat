@@ -4518,6 +4518,11 @@
     "skill": {
       "created": "Öğrendiklerimi <b>{{name}}</b> becerisine dönüştürdüm",
       "created_asked": "<b>{{name}}</b> becerisini oluşturdum",
+      "created_personal": "<b>{{name}}</b> adlı kişisel beceriyi oluşturdum",
+      "created_team": "Ekip için <b>{{name}}</b> adlı beceriyi oluşturdum",
+      "scope_changed": "<b>{{name}}</b> için erişimi değiştirdim",
+      "scope_changed_personal": "<b>{{name}}</b> için erişimi oluşturan kişiyle sınırladım",
+      "scope_changed_team": "<b>{{name}}</b> becerisini ekiple paylaştım",
       "updated": "<b>{{name}}</b> becerisini düzelttim"
     },
     "agent": {
@@ -4718,6 +4723,11 @@
       "skill": {
         "created": "Öğrendiklerimi becerilere dönüştürdüm: {{refs}}",
         "created_asked": "Becerileri oluşturdum: {{refs}}",
+        "created_personal": "{{refs}} adlı kişisel becerileri oluşturdum",
+        "created_team": "Ekip için {{refs}} adlı becerileri oluşturdum",
+        "scope_changed": "{{refs}} için erişimi değiştirdim",
+        "scope_changed_personal": "{{refs}} için erişimi oluşturan kişiyle sınırladım",
+        "scope_changed_team": "{{refs}} becerilerini ekiple paylaştım",
         "updated": "Becerileri düzelttim: {{refs}}"
       },
       "pr": {
@@ -5694,6 +5704,12 @@
     }
   },
   "approval": {
+    "planAsk": {
+      "once": "{{person}} adlı kişiye bir kez yanıt ver",
+      "always": "{{person}} için her zaman",
+      "everyone": "Herkes",
+      "no": "Hayır"
+    },
     "expiredChip": "Süresi doldu · {{when}}",
     "canceledChip": "İptal edildi · {{when}}",
     "line": {
@@ -5723,6 +5739,8 @@
     "said": "<b>{{name}}:</b> “{{text}}”",
     "askPlain": "Devam etmek için onayınız gerekiyor:",
     "askPlainOther": "Devam etmek için bir onay gerekiyor:",
+    "permissionLasts": "Birisi bu erişimi iptal edene kadar ajan erişim yetkisini korur.",
+    "connectorPermission": "Erişim iptal edilene kadar ajan bu bağlayıcıdaki tüm araçlara erişebilir. Onay kuralları geçerli olmaya devam eder.",
     "seeDetails": "Ayrıntıları gör",
     "hideDetails": "Ayrıntıları gizle",
     "trigger": {
@@ -5935,7 +5953,9 @@
         "pull_request_review_write": "{{repo}} içinde PR #{{number}} incele",
         "actions_run_trigger": "{{repo}} içinde {{method}} çalıştır",
         "delete_repository": "{{repo}} deposunu sil"
-      }
+      },
+      "answer_with_plan": "{{owner}} adlı kişinin planıyla {{person}} adlı kişiye yanıt ver",
+      "answer_with_plan_routine": "“{{routine}}” rutinini {{person}} için {{owner}} adlı kişinin planıyla çalıştır"
     }
   },
   "home": {
@@ -7290,6 +7310,14 @@
       "done": "Bitti",
       "hidden": "Çalıştırmaları yalnızca yöneticiler ve {{owner}} görür.",
       "errors": {
+        "captcha_budget_mismatch": "CAPTCHA bütçesi beklenmedik şekilde değişti. Başka ücret alınmadı. Denemenin incelenmesi gerekiyor.",
+        "captcha_cancellation_unsupported": "Bu CAPTCHA sağlayıcısı devam eden işini iptal edemiyor. Tarayıcıyı devralabilirsin.",
+        "captcha_fallback_not_allowed": "Bu denemede diğer CAPTCHA sağlayıcısı kullanılamaz.",
+        "captcha_no_fallback": "Bu zorluğu çözebilecek CAPTCHA sağlayıcısı kalmadı. Tarayıcıyı devral.",
+        "captcha_provider_unavailable": "CAPTCHA sağlayıcısı kullanılamıyor. Tarayıcıyı devral veya daha sonra tekrar dene.",
+        "captcha_reconciliation_required": "Başka bir denemeden önce CAPTCHA sağlayıcısının ücreti uzlaştırılmalı.",
+        "captcha_submission_in_flight": "CAPTCHA sağlayıcısına yapılan gönderim hâlâ denetleniyor. Yenisini başlatmak yerine sonucu bekle.",
+        "invalid_captcha_charge": "CAPTCHA sağlayıcısı geçersiz bir ücret döndürdü. Deneme kabul edilmiş sayılmadı.",
         "budget_exceeded": "Aylık bütçe bitti.",
         "too_many_tool_calls": "Tek bir çalıştırmadaki araç sınırını aştı.",
         "stuck": "Takıldığı için durdu.",
@@ -9663,7 +9691,7 @@
         "secret": "Entegrasyonun Client Secret'ı",
         "secretPlaceholder": "Client Secret'ı yapıştır",
         "secretSaved": "Kaydedildi. Değiştirmek için yenisini yapıştır",
-        "save": "Kaydet",
+        "save": "Client Secret’ı kaydet",
         "saved": "Client Secret kaydedildi."
       }
     },
@@ -10066,6 +10094,18 @@
         "webhook": "Webhook",
         "connector": "MillionSend e-postası"
       },
+      "start": {
+        "schedule": "Belirli bir zamanda",
+        "event": "Bir olay gerçekleştiğinde",
+        "email": "E-posta geldiğinde"
+      },
+      "example": {
+        "schedule": "Örneğin her pazartesi saat 09.00’da.",
+        "event": "Örneğin birisi GitHub’da bir pull request açtığında.",
+        "email": "Klasöre, gönderene veya konuya göre filtreleyin.",
+        "connector": "Alıcıya, gönderene veya konuya göre filtreleyin.",
+        "webhook": "Başka bir hizmet rutinin URL’sine veri gönderir."
+      },
       "frequency": "Sıklık",
       "timezone": "Saat dilimi",
       "event": "Olay",
@@ -10280,6 +10320,8 @@
       "stopTestBody": "{{agent}} her çalıştırmayı yapay zekayla yapmaya devam eder ve 30 gün boyunca bunu alışkanlık hâline getirmez.",
       "testStopped": "Alışkanlık denemesi durduruldu.",
       "allow": "Alışkanlığa dönüşebilir",
+      "allowShort": "{{name}} tekrarlanan görevleri otomatikleştirebilsin.",
+      "stopWhenOff": "Bu seçeneği kapatırsanız alışkanlık durur ve her çalıştırmayı {{name}} üstlenir.",
       "allowLine": "İş aynı şekilde tekrarlandığında {{name}}, rutini otomatikleştiren bir kod yazabilir."
     }
   },
@@ -11604,7 +11646,8 @@
       "others": "Başkalarının kişisel becerileri",
       "of": "{{name}} kişisel",
       "forWhom": "Kimin için",
-      "teamLocked": "Ekip becerilerini yalnızca ajanları yönetenler ekler."
+      "askScope": "{{name}} becerisini kimler görüp kullanabilsin?",
+      "teamLocked": "Burada ekip için beceri yükleme yetkisi yalnızca ajanları yönetenlerde. Sohbette herkes ekip için bir beceri isteyebilir."
     },
     "agentChange": "{{agent}} {{when}} değiştirdi",
     "undoAgentChange": "Değişikliği geri al",
@@ -19972,7 +20015,8 @@
       "about": "agentes.chat hakkında",
       "generalPersonal": "Hakkınızda",
       "keysPersonal": "Yapay zeka ve uygulamalar",
-      "membersPersonal": "Kişiler"
+      "membersPersonal": "Kişiler",
+      "captcha": "Sınama kurtarma"
     },
     "advanced": "Gelişmiş",
     "tab": {
@@ -20007,7 +20051,8 @@
       "usagePersonal": "Ajanlarınızın ne kadar yapay zeka kullandığı ve planınız.",
       "connectorsPersonal": "Uygulamalarınız ve MCP sunucularınız, ajanlarınız için bir kez bağlanır.",
       "membersPersonal": "Burada sizinle kimler var.",
-      "rolesPersonal": "Buradaki her kişinin neler yapabileceği. Sahip her şeyi yapabilir."
+      "rolesPersonal": "Buradaki her kişinin neler yapabileceği. Sahip her şeyi yapabilir.",
+      "captcha": "HTTPS sitelerinde tarayıcı doğrulamasının otomatik kurtarılması, aylık ödenek ve paylaşılan veriler."
     },
     "about": {
       "basedOn": "AGENTESCHAT, LLC tarafından geliştirilen <site>agentes.chat</site> tabanlı",
@@ -20338,6 +20383,11 @@
         "jev": "Ajanlar kendiliğinden çıkartmayı yalnızca Jev ile gönderir.",
         "jevLink": "Jev'i kur"
       }
+    },
+    "captcha": {
+      "enabled": "Otomatik CAPTCHA çözme",
+      "disclosureText": "Denemeler sayfa URL’sini, sitenin herkese açık doğrulama anahtarını ve doğrulama eylemini paylaşabilir. Gerektiğinde sağlayıcının döndürdüğü user agent da paylaşılır. Sağlayıcı kimlik bilgileri ve yanıtları burada asla görünmez.",
+      "saveFailed": "Otomatik doğrulama kaydedilemedi. Tekrar deneyin."
     }
   },
   "personalMode": {
@@ -21885,7 +21935,11 @@
     },
     "create_skill": {
       "label": "Beceri oluştur",
-      "description": "Biri istediğinde yaptığını kendi becerisine dönüştürür. Beceriler'de görünür, Geri Al ile."
+      "description": "İsteyen kişi veya tüm ekip için beceri oluşturur."
+    },
+    "change_skill_scope": {
+      "label": "Becerinin görünürlüğünü değiştir",
+      "description": "Oluşturan kişinin isteğiyle kişisel beceriyi ekip becerisine veya ekip becerisini kişisel beceriye dönüştürür."
     },
     "schedule_reminder": {
       "label": "Hatırlatıcı oluştur",
@@ -22126,6 +22180,10 @@
     "browser_profile": {
       "label": "Tarayıcı profili değiştir",
       "description": "Ajanın kendi tarayıcısı ile kullanabileceği paylaşılan profiller arasında geçiş yapar."
+    },
+    "browser_solve": {
+      "label": "Otomatik doğrulama",
+      "description": "Hedef sayfadaki yanıtı denetler. Sağlayıcının çözdüğü CAPTCHA kabul anlamına gelmez."
     },
     "desktop_ask_person": {
       "label": "Masaüstünde yardım iste",
@@ -22493,8 +22551,12 @@
         "browser_ask_person": "Yardım istedi",
         "browser_close": "Tarayıcıyı kapattı",
         "browser_profile": "{{detail}} profiline geçti",
-        "other": "Tarayıcıyı kullandı"
-      }
+        "other": "Tarayıcıyı kullandı",
+        "browser_solve": "Otomatik doğrulama"
+      },
+      "captchaPending": "Otomatik doğrulama sürüyor",
+      "captchaCancelFailed": "Otomatik doğrulama iptal edilemedi.",
+      "captchaCancelRefused": "Sağlayıcı bu denemeyi iptal etmedi. Tarayıcıyı devralabilirsiniz."
     }
   },
   "standing": {

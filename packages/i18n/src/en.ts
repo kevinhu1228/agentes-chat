@@ -5210,6 +5210,11 @@ export const en = {
       created: "Turned what I learned into the skill <b>{{name}}</b>",
       /** Made when a person asked (`create_skill`), not from its how-tos. */
       created_asked: "Created the skill <b>{{name}}</b>",
+      created_personal: "Created the personal skill <b>{{name}}</b>",
+      created_team: "Created the team skill <b>{{name}}</b>",
+      scope_changed: "Changed who can use <b>{{name}}</b>",
+      scope_changed_personal: "Made <b>{{name}}</b> personal",
+      scope_changed_team: "Shared <b>{{name}}</b> with the team",
       updated: "Fixed the skill <b>{{name}}</b>",
     },
     /** A teammate's settings changed from the right hand's card, by the person who clicked Aplicar (ADR 0137). */
@@ -5422,6 +5427,11 @@ export const en = {
       skill: {
         created: "Turned what I learned into the skills {{refs}}",
         created_asked: "Created the skills {{refs}}",
+        created_personal: "Created the personal skills {{refs}}",
+        created_team: "Created the team skills {{refs}}",
+        scope_changed: "Changed who can use {{refs}}",
+        scope_changed_personal: "Made {{refs}} personal",
+        scope_changed_team: "Shared {{refs}} with the team",
         updated: "Fixed the skills {{refs}}",
       },
       pr: {
@@ -6487,6 +6497,13 @@ export const en = {
     },
   },
   approval: {
+    /** A plan ask's buttons, for the plan's owner or an admin: `person` (first name) is whom it would answer. */
+    planAsk: {
+      once: "Answer {{person}} once",
+      always: "Always for {{person}}",
+      everyone: "Everyone",
+      no: "No",
+    },
     expiredChip: "Expired · {{when}}",
     canceledChip: "Canceled · {{when}}",
     /** After an approved request's outcome on a shared card: it runs in the order asked. */
@@ -6520,6 +6537,9 @@ export const en = {
     /** A request in the conversation, as the agent asking (ApprovalAsk). */
     askPlain: "I need your OK to go on:",
     askPlainOther: "I need an OK to go on:",
+    permissionLasts: "The agent keeps this access until someone revokes it.",
+    connectorPermission:
+      "The agent gets access to every tool on this connector until someone revokes access. Approval rules still apply.",
     seeDetails: "See details",
     hideDetails: "Hide details",
     /** The message the request's run answers, quoted in its details with who wrote it and when (ApprovalTriggerQuote). */
@@ -6738,6 +6758,10 @@ export const en = {
       /** A deletion whose call names what goes (a key, a file, a page). */
       deleteNamed: "Delete {{target}}",
       vault_make_password: "Make a password",
+      /** A plan ask (`answer_with_plan`): the agent's plan doesn't answer `person` yet; `owner`: the plan's owner. */
+      answer_with_plan: "Answer {{person}} with {{owner}}'s plan",
+      /** The same ask for a routine's run (`origin` names it): `person` is its creator. */
+      answer_with_plan_routine: "Run the routine “{{routine}}” for {{person}} with {{owner}}'s plan",
       pg_query: "Query {{target}}",
       request_approval: {
         merge: "Merge {{target}}",
@@ -8298,6 +8322,19 @@ export const en = {
         provider_said: "The answer from {{provider}}: {{detail}}",
         canceled: "Someone stopped the task.",
         interrupted: "Interrupted by a server restart.",
+        captcha_budget_mismatch:
+          "The CAPTCHA budget changed unexpectedly. No further charge was made. The attempt needs review.",
+        captcha_cancellation_unsupported:
+          "This CAPTCHA provider cannot cancel its in-flight work. You can take over the browser.",
+        captcha_fallback_not_allowed: "The other CAPTCHA provider cannot be used for this attempt.",
+        captcha_no_fallback: "No CAPTCHA provider remains that can solve this challenge. Take over in the browser.",
+        captcha_provider_unavailable:
+          "The CAPTCHA provider is unavailable. Take over in the browser or try again later.",
+        captcha_reconciliation_required: "The CAPTCHA provider's charge needs reconciliation before another attempt.",
+        captcha_submission_in_flight:
+          "The CAPTCHA provider's submission is still being checked. Wait for its result instead of starting another.",
+        invalid_captcha_charge:
+          "The CAPTCHA provider returned an invalid charge. The attempt was not treated as accepted.",
         missing_credential: "The workspace has no {{provider}} key.",
         credential_revoked: "This agent's key was revoked.",
         /** A saved key the server can't decrypt: its secret (AGENTES_SECRET on a self-hosted server) changed since. */
@@ -10754,7 +10791,7 @@ export const en = {
         secret: "The integration's Client Secret",
         secretPlaceholder: "Paste the Client Secret",
         secretSaved: "Saved. Paste a new one to replace it",
-        save: "Save",
+        save: "Save Client Secret",
         saved: "Client Secret saved.",
       },
     },
@@ -11147,6 +11184,18 @@ export const en = {
       name: "Name (optional)",
       when: "When",
       kind: { schedule: "Time", event: "Event", email: "Email", webhook: "Webhook", connector: "MillionSend email" },
+      start: {
+        schedule: "On a schedule",
+        event: "When an event happens",
+        email: "When an email arrives",
+      },
+      example: {
+        schedule: "For example, every Monday at 9 AM.",
+        event: "For example, when someone opens a pull request on GitHub.",
+        email: "Filter by folder, sender or subject.",
+        connector: "Filter by recipient, sender or subject.",
+        webhook: "Another service sends data to the routine’s URL.",
+      },
       frequency: "Frequency",
       timezone: "Time zone",
       event: "Event",
@@ -11392,6 +11441,8 @@ export const en = {
       /** The switch on a routine a habit fits, off by default. On, its agent may be asked for one. Off, it does every run. */
       allow: "Can become a habit",
       /** Under `allow`, on or off: what turning it on lets the agent do. `name`: the routine's agent. */
+      allowShort: "Let {{name}} automate repetitive tasks.",
+      stopWhenOff: "Turning this off stops the habit. {{name}} takes over every run.",
       allowLine: "When the work repeats the same way, {{name}} can write code to automate the routine.",
     },
   },
@@ -12661,7 +12712,9 @@ export const en = {
       others: "Others' personal skills",
       of: "{{name}}'s personal",
       forWhom: "Who it's for",
-      teamLocked: "Only people who manage agents add team skills.",
+      askScope: "Who should be able to see and use the skill {{name}}?",
+      teamLocked:
+        "Only people who manage agents can install skills for the team here. Anyone can ask an agent to create a team skill in chat.",
     },
     agentChange: "{{agent}} changed it {{when}}",
     undoAgentChange: "Undo change",
@@ -21455,6 +21508,7 @@ export const en = {
       access: "Agents and access",
       connectors: "Apps",
       skills: "Skills",
+      captcha: "Challenge recovery",
       storage: "Storage",
       computers: "Computers",
       devices: "Devices",
@@ -21476,6 +21530,12 @@ export const en = {
       membersPersonal: "People",
     },
     /** A personal workspace's settings list ends with this row, which shows or hides every other section. */
+    captcha: {
+      enabled: "Automatic CAPTCHA solving",
+      disclosureText:
+        "Attempts may share the page URL, the site's public verification key and the verification action. Where required, they also share the user agent returned by the provider. Provider credentials and responses never appear here.",
+      saveFailed: "Couldn't save automatic verification. Try again.",
+    },
     advanced: "Advanced",
     /** An entry's own tab, beside the sections its page holds. */
     tab: { account: "Profile" },
@@ -21493,6 +21553,7 @@ export const en = {
       access: "What each agent can use: one level per app.",
       connectors: "Apps and MCP servers, connected for the team or just for you.",
       skills: "Instructions agents open when they need them.",
+      captcha: "Automatic recovery for browser verification on HTTPS sites, its allowance and data disclosures.",
       storage: "Where the workspace's files live.",
       usage: "The workspace's AI accounts, and how much each person and agent uses.",
       audit: "What agents did outside the conversation and what people changed.",
@@ -23681,7 +23742,11 @@ export const en = {
     },
     create_skill: {
       label: "Create skill",
-      description: "Turns what it did into a skill of its own when a person asks. Shows in Skills, with Undo.",
+      description: "Creates a skill for the person who asked or for the whole team.",
+    },
+    change_skill_scope: {
+      label: "Change skill visibility",
+      description: "Moves a skill between personal and team at its author's request.",
     },
     schedule_reminder: {
       label: "Create reminder",
@@ -23917,6 +23982,10 @@ export const en = {
     browser_ask_person: {
       label: "Ask for help in the browser",
       description: "Asks a person to do something on the page (like signing in) and waits until they're done.",
+    },
+    browser_solve: {
+      label: "Solve CAPTCHA",
+      description: "Asks the workspace's configured provider to solve the current CAPTCHA, then reads the page again.",
     },
     browser_close: {
       label: "Close the browser",
@@ -24290,6 +24359,9 @@ export const en = {
       title: "In the browser",
       live: "Live",
       takeover: "Take over",
+      captchaPending: "Automatic verification in progress",
+      captchaCancelFailed: "Couldn't cancel automatic verification.",
+      captchaCancelRefused: "The provider didn't cancel this attempt. You can take over the browser.",
       stop: "Stop",
       stopAsk: "Stop {{name}}?",
       no: "No",
@@ -24316,6 +24388,7 @@ export const en = {
         browser_make_password: "Made a password",
         browser_wait: "Waited for the page",
         browser_screenshot: "Took a screenshot",
+        browser_solve: "Automatic verification",
         browser_ask_person: "Asked for help",
         browser_close: "Closed the browser",
         browser_profile: "Switched to the profile {{detail}}",

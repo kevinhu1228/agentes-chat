@@ -2162,6 +2162,27 @@
         }
       }
     },
+    /** Optional logos, actions or switches must not move the other columns in an aligned settings section. */
+    settingcols(out) {
+      for (const section of document.querySelectorAll(".ac-section--aligned")) {
+        const rtl = style(section).direction === "rtl";
+        for (const [selector, edge] of [
+          [".ac-setrow__text .ac-setrow__title", rtl ? "right" : "left"],
+          [".ac-setrow__end > :not(.ac-switch, .ac-more, .ac-setrow__value)", rtl ? "left" : "right"],
+          [".ac-setrow__end:has(> .ac-switch) > .ac-setrow__value", rtl ? "left" : "right"],
+          [".ac-setrow__end > .ac-switch", rtl ? "left" : "right"],
+        ]) {
+          let first;
+          for (const el of section.querySelectorAll(`:scope > .ac-setrow > ${selector}`)) {
+            if (!seen(el)) continue;
+            const x = el.getBoundingClientRect()[edge];
+            first ??= x;
+            const px = Math.abs(x - first);
+            if (px > 0.5) out.push({ rule: "settingcols", node: el, el: sig(el), box: sig(section), px });
+          }
+        }
+      }
+    },
     /**
      * A list's row (a settings row, a kit list row, any `-row` or `__row` with a hairline or a plate that holds a
      * control) keeps as much room above what it holds as below, within 1px, and at least 8: its controls, faces, tiles
@@ -2500,6 +2521,16 @@
      * action: it stays beside its title. The fix is the kit's `.ac-actline`, which puts the actions under the words.
      */
     squeeze(out) {
+      // A docked request is itself one button. Its "View" still has to yield to the action's words, even if
+      // only one word would wrap. The control check below deliberately skips words inside buttons.
+      for (const row of document.querySelectorAll(".rq-stub")) {
+        const what = row.querySelector(".rq-stub__what");
+        const view = row.querySelector(".rq-stub__where");
+        if (!what || !view || !seen(what)) continue;
+        const lines = lineCount(textRects(what));
+        if (lines > 1 && sameLine(what.getBoundingClientRect(), view.getBoundingClientRect()))
+          out.push({ rule: "squeeze", node: what, el: sig(what), box: sig(row), lines, text: words(what) });
+      }
       const ACT =
         "button,[role=button],a.ac-btn,a[class*='btn'],select,[role=switch],[role=combobox],[role=menuitem],[role=tab],input[type=checkbox],input[type=radio]";
       // A close, and the ⋯ the kit keeps beside it (`.ac-details__close`), stay beside the title by design.

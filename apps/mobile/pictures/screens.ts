@@ -217,6 +217,7 @@ const WORK: Shot[] = [
   W("Work", "Routine", "Runs as a script", main("routines/[id].tsx"), `/routines/${FIXED.scriptRoutine}`),
   W("Work", "New routine", "Blank", main("routines/new.tsx"), "/routines/new"),
   W("Work", "New routine", "Editing", main("routines/new.tsx"), `/routines/new?edit=${FIXED.routine}`),
+  W("Work", "New routine", "Editing a habit", main("routines/new.tsx"), `/routines/new?edit=${FIXED.scriptRoutine}`),
   W("Work", "Routine time zone", "Loaded", main("routines/zone.tsx"), "/routines/zone"),
   W("Work", "Calendar", "This week", main("calendar/index.tsx"), "/calendar"),
   { ...W("Work", "Calendar", "Month", main("calendar/index.tsx"), "/calendar?view=month"), cold: true },
@@ -628,12 +629,20 @@ const WORST: Shot[] = [
   X("Agents", "Task", "Long names", main("task-manager/[runId].tsx"), `/task-manager/${RUNNING_TASK_ID}`),
   X("Agents", "Memory item", "Long names", main("memory/[id].tsx"), "/memory/mem-1"),
   X("Work", "Routine", "Long names", main("routines/[id].tsx"), `/routines/${FIXED.routine}`),
+  X("Work", "New routine", "Editing with long names", main("routines/new.tsx"), `/routines/new?edit=${FIXED.routine}`),
   X("Files", "Board", "Long names", main("board/[id].tsx"), `/board/${BOARD_ID}`),
   X("Files", "Wiki page", "Long names", main("wiki/[slug].tsx"), `/wiki/${WIKI_SLUG}`),
   LX("Files", "Drive", "Long names", main("(tabs)/drive/index.tsx"), "/drive"),
   XD("Agents", "Task", "German, long names", main("task-manager/[runId].tsx"), `/task-manager/${RUNNING_TASK_ID}`),
   XD("Agents", "Memory item", "German, long names", main("memory/[id].tsx"), "/memory/mem-1"),
   XD("Work", "Routine", "German, long names", main("routines/[id].tsx"), `/routines/${FIXED.routine}`),
+  XD(
+    "Work",
+    "New routine",
+    "Editing in German, long names",
+    main("routines/new.tsx"),
+    `/routines/new?edit=${FIXED.routine}`,
+  ),
   XD("Files", "Board", "German, long names", main("board/[id].tsx"), `/board/${BOARD_ID}`),
   XD("Files", "Wiki page", "German, long names", main("wiki/[slug].tsx"), `/wiki/${WIKI_SLUG}`),
   XD(
@@ -799,19 +808,23 @@ const SU = inWorld("setting-up");
  * Signed in with no workspace yet: the first run's first page, which the app opens by itself, and its name's step; then
  * a workspace still being set up, where the first run resumes at its first agent's work, the agent's step with no agent
  * made yet (its name and work to type, as "Other"), and an app's key on the first run's own screen.
+ * A cold launch resumes at /onboarding/area, so the next two links need that same running app.
  */
 const FIRST_RUN: Shot[] = [
   N("Onboarding", "First run", "No workspace yet", "onboarding/index.tsx", "/onboarding"),
   { ...N("Onboarding", "First run", "Workspace name", "onboarding/[step].tsx", "/onboarding/name"), after: true },
   SU("Onboarding", "First run", "First agent's work", "onboarding/[step].tsx", "/onboarding/area"),
-  SU("Onboarding", "First run", "Agent to make", "onboarding/[step].tsx", "/onboarding/agent"),
-  SU(
-    "Onboarding",
-    "First run",
-    "Sentry's key",
-    "onboarding/connect.tsx",
-    `/onboarding/connect?org=${ORG_ID}&def=sentry`,
-  ),
+  { ...SU("Onboarding", "First run", "Agent to make", "onboarding/[step].tsx", "/onboarding/agent"), after: true },
+  {
+    ...SU(
+      "Onboarding",
+      "First run",
+      "Sentry's key",
+      "onboarding/connect.tsx",
+      `/onboarding/connect?org=${ORG_ID}&def=sentry`,
+    ),
+    after: true,
+  },
 ];
 
 /** Signed out: the ways in that open with no step before them. */
@@ -876,6 +889,20 @@ const CALLS: Shot[] = [
   inWorld("grouped")("Chat", "Conversation", "Grouped messages", main("chat/[channelId].tsx"), `/chat/${ENG_ID}`),
   inWorld("events")("Chat", "Conversation", "Channel events", main("chat/[channelId].tsx"), `/chat/${ENG_ID}`),
   inWorld("stopped")("Chat", "Conversation", "Stopped replies", main("chat/[channelId].tsx"), `/chat/${ENG_ID}`),
+  inWorld("thread-approval")(
+    "Chat",
+    "Conversation",
+    "An approval in another thread with Ada",
+    main("chat/[channelId].tsx"),
+    `/chat/${DM_ADA_ID}`,
+  ),
+  inWorld("thread-approvals-in-channel")(
+    "Chat",
+    "Conversation",
+    "Two approvals in separate threads",
+    main("chat/[channelId].tsx"),
+    `/chat/${ENG_ID}`,
+  ),
   inWorld("bubble-requests")(
     "Chat",
     "Conversation",
