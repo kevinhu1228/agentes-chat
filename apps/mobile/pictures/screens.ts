@@ -356,9 +356,12 @@ const WORK: Shot[] = [
   ),
   W("Settings", "Rename connection", "GitHub", main("connectors/rename.tsx"), "/connectors/rename?id=conn-gh"),
   W("Settings", "Service", "Connected", main("connectors/service/[id].tsx"), "/connectors/service/github"),
+  W("Settings", "Service", "T3 Code", main("connectors/service/[id].tsx"), "/connectors/service/coding%3At3"),
+  W("Settings", "Service", "Orca", main("connectors/service/[id].tsx"), "/connectors/service/coding%3Aorca"),
   W("Settings", "Service", "Not connected", main("connectors/service/[id].tsx"), "/connectors/service/linear"),
   W("Settings", "Connect a service", "Sentry's key", main("connectors/connect.tsx"), "/connectors/connect?def=sentry"),
   W("Settings", "Connect by address", "Blank", main("connectors/address.tsx"), "/connectors/address"),
+  W("Settings", "Connect by address", "T3 Code", main("connectors/address.tsx"), "/connectors/address?codingApp=t3"),
   W("Settings", "Plugin", "Telegram", main("connectors/plugin/[id].tsx"), "/connectors/plugin/telegram"),
   W(
     "Settings",
@@ -672,6 +675,7 @@ const EMPTY: Shot[] = [
   E("Chat", "Archived channels", "Empty", main("archived-channels.tsx"), "/archived-channels"),
   E("AI accounts", "AI accounts", "Empty", main("ai-accounts.tsx"), "/ai-accounts"),
   E("AI accounts", "Usage", "Empty", main("usage.tsx"), "/usage"),
+  E("Files", "Code", "No sessions", main("coding/index.tsx"), "/coding"),
   E("Files", "New code session", "No agent codes", main("coding/new.tsx"), "/coding/new"),
 ];
 
@@ -889,6 +893,41 @@ const CALLS: Shot[] = [
   inWorld("grouped")("Chat", "Conversation", "Grouped messages", main("chat/[channelId].tsx"), `/chat/${ENG_ID}`),
   inWorld("events")("Chat", "Conversation", "Channel events", main("chat/[channelId].tsx"), `/chat/${ENG_ID}`),
   inWorld("stopped")("Chat", "Conversation", "Stopped replies", main("chat/[channelId].tsx"), `/chat/${ENG_ID}`),
+  inWorld("coding-question")(
+    "Chat",
+    "Conversation",
+    "T3 Code session waiting for a reply",
+    main("chat/[channelId].tsx"),
+    `/chat/${DM_ADA_ID}`,
+  ),
+  inWorld("coding-question")(
+    "Chat",
+    "Thread",
+    "Ada relays a question from T3 Code",
+    main("chat/[channelId].tsx"),
+    `/chat/${DM_ADA_ID}?thread=coding&end=1`,
+  ),
+  inWorld("coding-threads")(
+    "Chat",
+    "Conversation",
+    "Two independent coding threads",
+    main("chat/[channelId].tsx"),
+    `/chat/${DM_ADA_ID}`,
+  ),
+  inWorld("coding-threads")(
+    "Chat",
+    "Thread",
+    "T3 Code status in a native thread without branch information",
+    main("chat/[channelId].tsx"),
+    `/chat/${DM_ADA_ID}?thread=coding`,
+  ),
+  inWorld("coding-review")(
+    "Chat",
+    "Thread",
+    "Orca result in a native thread",
+    main("chat/[channelId].tsx"),
+    `/chat/${DM_ADA_ID}?thread=coding`,
+  ),
   inWorld("thread-approval")(
     "Chat",
     "Conversation",
@@ -902,6 +941,20 @@ const CALLS: Shot[] = [
     "Two approvals in separate threads",
     main("chat/[channelId].tsx"),
     `/chat/${ENG_ID}`,
+  ),
+  inWorld("thread-question")(
+    "Chat",
+    "Conversation",
+    "Working with a question in another thread",
+    main("chat/[channelId].tsx"),
+    `/chat/${ENG_ID}`,
+  ),
+  inWorld("thread-question")(
+    "Chat",
+    "Conversation",
+    "Question with scrolling choices",
+    main("chat/[channelId].tsx"),
+    `/chat/${ENG_ID}?thread=m-1`,
   ),
   inWorld("bubble-requests")(
     "Chat",
@@ -1247,6 +1300,14 @@ export const SHOTS: Shot[] = [
     path: "/me/notifications",
   },
   {
+    area: "Settings",
+    screen: "Linked accounts",
+    state: "Loaded",
+    world: "team",
+    route: "(app)/(main,sheet)/me/linked-accounts.tsx",
+    path: "/me/linked-accounts",
+  },
+  {
     area: "Agents",
     screen: "New agent",
     state: "First step",
@@ -1302,6 +1363,23 @@ export const SHOTS: Shot[] = [
     world: "team",
     route: "(app)/new-chat.tsx",
     path: "/new-chat",
+    sheet: true,
+  },
+  {
+    area: "Shell",
+    screen: "You",
+    state: "With support chat and feedback",
+    world: "help",
+    route: "(app)/(main,sheet)/me/index.tsx",
+    path: "/me",
+  },
+  {
+    area: "Shell",
+    screen: "Send feedback",
+    state: "Blank",
+    world: "help",
+    route: "(app)/feedback.tsx",
+    path: "/feedback",
     sheet: true,
   },
   {
@@ -1628,7 +1706,7 @@ export const NOT_PICTURED: Record<string, string> = {
   "connect.tsx": "signs in to the server its link names, over the network",
   "(app)/(main,sheet)/section/[name].tsx": "the iPhone's section sheets: on Android the link lands under the sheets",
   "(app)/(main,sheet)/me/chat-wallpaper-photo.tsx": "a photo the person just picked from the phone",
-  "(app)/(main,sheet)/me/support-chat.tsx": "the support service's own page, where the server has one",
+  "(app)/support-chat.tsx": "the support service's own page, where the server has one",
   "(app)/(main,sheet)/coding/[sessionId]/terminal.tsx":
     "streams over the computer's socket, which the made-up workspace does not serve",
   "(app)/(main,sheet)/slide-text/[id].tsx":
