@@ -90,11 +90,11 @@ function EventLine({ message, kind, view }: { message: Message; kind: string; vi
       </div>
     ) : null;
   if (github && (text || answer)) {
+    // A quiet word and its chevron, as every event's: never a plated button beside the sentence.
     const more = text && (
-      <Button className="cn-github__action" size="sm" variant="well" wrap aria-expanded={open} onClick={toggle}>
+      <EventPillMore className="cn-github__more" open={open} onClick={toggle}>
         {toggleLabel}
-        <Icon name="chevronRight" className="cn-github__chevron" />
-      </Button>
+      </EventPillMore>
     );
     return (
       <GitHubEventCard message={message} mark={mark} label={label} time={time} action={!answer && more}>
@@ -629,7 +629,7 @@ export function AskedByTag({ person, agent, mine }: { person: string; agent: str
 
 /**
  * A person's message written on the outside chat surface (ADR 0187): as `AppViaMark`, "via <surface>", or
- * "forwarded via" for someone else's words they passed on.
+ * "forwarded via" for someone else's words they passed on. A public post's opens that post (ADR 0322).
  */
 export function SurfaceViaMark({ via, person }: { via: SurfaceVia; person: string }) {
   const { t, i18n } = useTranslation();
@@ -644,6 +644,7 @@ export function SurfaceViaMark({ via, person }: { via: SurfaceVia; person: strin
       glyph={via.forwarded ? <Icon name="quote" size={14} /> : <SurfaceMark id={via.surface} size={14} />}
       label={t(`surface.${kind}`, { surface })}
       tip={t(`surface.${kind}Tip`, { person, surface })}
+      href={via.url ?? undefined}
     />
   );
 }

@@ -58,7 +58,8 @@ export const computerWaitSql = sql<
 >`(case when ${agentRuns.status} = 'waiting_input'
   and ${agentRuns.waitingMachineId} is not null then (case when ${runState}->'waitingForBrain'->>'code' = 'busy'
   then 'queued' when ${runState}->'waitingForBrain'->'noInternet'->>'cause' = 'ours' then 'reconnecting'
-  when ${runState}->'waitingForBrain' ? 'noInternet' then 'offline' else 'away' end)
+  when ${runState}->'waitingForBrain' ? 'noInternet' then 'offline'
+  when ${runState}->'waitingForBrain'->>'restart' = 'true' then 'reconnecting' else 'away' end)
   when ${agentRuns.status} = 'running' and ${agentRuns.waitingMachineId} is not null then 'queued'
   when ${agentRuns.status} = 'waiting_input' and ${runState}->'waitingForBrain'->>'code' = 'work_queue' then 'line' end)`;
 
@@ -71,11 +72,15 @@ export function computerWaitOf(run: Pick<AgentRun, "status" | "waitingMachineId"
   if (!run.waitingMachineId) return null;
   if (run.status === "running") return "queued" as const;
   if (run.status !== "waiting_input") return null;
-  const wait = (run.transcript as { waitingForBrain?: { code?: string; noInternet?: { cause?: string } } } | null)
-    ?.waitingForBrain;
+  const wait = (
+    run.transcript as {
+      waitingForBrain?: { code?: string; noInternet?: { cause?: string }; restart?: boolean };
+    } | null
+  )?.waitingForBrain;
   if (wait?.code === "busy") return "queued" as const;
   if (wait?.noInternet) return wait.noInternet.cause === "ours" ? ("reconnecting" as const) : ("offline" as const);
-  return "away" as const;
+  // Dropped by our own server stopping: it is us reconnecting, not the computer gone.
+  return wait?.restart ? ("reconnecting" as const) : ("away" as const);
 }
 
 /** `r.status` as people read it (`computerWaitOf`), for a raw select over `agent_runs r`. */
@@ -150,6 +155,18 @@ export const COMPUTER_BUSY = "computer_busy" as const;
 export const STUCK_ERROR = "stuck" as const;
 /** A run's error when its computer's disk is full (`saysDiskFull`): every turn there fails until someone frees space. */
 export const DISK_FULL = "disk_full" as const;
+/**
+ * A run's error when its computer's AI program started twice, each with a fresh tool token, without the tools of
+ * agentes.chat (`lostAgentesTools`): the program on that computer needs a restart or an update.
+ */
+export const COMPUTER_TOOLS = "computer_tools" as const;
+
+/**
+ * Claude Code's words when the tools of agentes.chat never reached it (their MCP server didn't start or didn't list
+ * any): `MCP tool mcp__agentes__permission_prompt … not found. Available MCP tools: none`.
+ */
+export const lostAgentesTools = (said: string) =>
+  /\bmcp__agentes__\w+\b[^\n]{0,200}\bnot found\b|\bAvailable MCP tools: none\b/i.test(said);
 /**
  * A run's error when its computer kept failing while the platform was restarting or recovering it
  * (`platformRecovering`): its words say that it is being brought back and to send the message again then.
@@ -408,6 +425,7 @@ export function runErrorDetail(error: string | null | undefined): {
     COMPUTER_BUSY,
     STUCK_ERROR,
     DISK_FULL,
+    COMPUTER_TOOLS,
     COMPUTER_RECOVERING,
     PLAN_NOT_SHARED,
     // A Codex turn on a Windows computer where no sandbox holds its commands (the runner's own words say what to do).
